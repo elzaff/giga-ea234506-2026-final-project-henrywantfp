@@ -1,1 +1,84 @@
-/* owner: ilena031 · issue M4 */
+/* owner: ilena031 · issue M4 · detail panel, text summary and data table */
+
+/* ── text summary: always visible, so sighted readers get the same sentence a screen reader hears ── */
+.detail-summary {
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-left: 3px solid var(--hairline);
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+#detail:focus { outline: none; }
+#detail:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+
+/* ── detail panel ── */
+.detail-empty p + p { margin-top: 8px; }
+
+.detail-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 16px; }
+.detail-name { font-size: 1.5rem; font-weight: 700; line-height: 1.25; box-shadow: inset 5px 0 0 var(--highlight); padding-left: 13px; }
+.detail-group { margin-top: 4px; padding-left: 13px; font-size: 0.875rem; color: var(--text-muted); }
+
+.detail-clear {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+.detail-clear:hover { border-color: var(--text); }
+
+.detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 16px; margin: 0 0 16px; }
+.detail-facts dt { font-size: 0.875rem; color: var(--text-muted); }
+.detail-facts dd { margin: 0; }
+.detail-value { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.detail-extra { display: block; font-size: 0.875rem; color: var(--text-muted); }
+
+.detail-types { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.detail-types caption { text-align: left; margin-bottom: 4px; color: var(--text-muted); }
+.detail-types th, .detail-types td { padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+.detail-types thead th { font-weight: 400; color: var(--text-muted); text-align: right; }
+.detail-types thead th:first-child, .detail-types tbody th { text-align: left; font-weight: 400; }
+.detail-types td { text-align: right; }
+.detail-types tr.is-sorted { font-weight: 700; }
+
+/* the colour key for each type, always next to its name, so it never carries meaning alone */
+.swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 2px; }
+
+.detail-note { margin-top: 12px; font-size: 0.875rem; color: var(--text-muted); }
+
+/* ── data table ── */
+.table-scroll { overflow-x: auto; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.data-table caption { text-align: left; margin-bottom: 8px; max-width: 70ch; color: var(--text-muted); }
+.data-table th, .data-table td { padding: 4px 8px; border-bottom: 1px solid var(--hairline); white-space: nowrap; }
+.data-table thead th { font-weight: 400; color: var(--text-muted); text-align: left; vertical-align: bottom; white-space: normal; }
+.data-table .num { text-align: right; }
+.data-table [aria-sort], .data-table .is-sorted { font-weight: 700; color: var(--text); }
+.data-table tbody th { font-weight: 400; text-align: left; }
+
+/* the province name is a button that looks like a link-sized row label */
+.data-table tbody th button {
+  min-height: 28px;
+  margin: 0;
+  padding: 2px 4px;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--hairline);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.data-table tbody th button:hover { text-decoration-color: var(--text); }
+
+/* same three marks as the ranking: rule on the left, bold name, accent */
+.data-table tr.is-selected { box-shadow: inset 5px 0 0 var(--highlight); }
+.data-table tr.is-selected th button { font-weight: 700; color: var(--highlight); text-decoration-color: var(--highlight); }
