@@ -23,6 +23,7 @@
 
     const ol = document.createElement("ol");
     ol.className = "ranking-list";
+    ol.classList.toggle("has-selection", list.some(p => p.provinsi === state.selected));
     for (const p of list) ol.append(row(p, max, state));
     root.replaceChildren(caption, ol);
 
@@ -36,7 +37,9 @@
     bar.type = "button";
     bar.className = "ranking-row";
     bar.dataset.province = p.provinsi;
-    bar.setAttribute("aria-pressed", String(p.provinsi === state.selected));
+    const isSelected = p.provinsi === state.selected;
+    bar.classList.toggle("is-selected", isSelected);
+    bar.setAttribute("aria-pressed", String(isSelected));
     bar.innerHTML = `<span class="ranking-name"></span><span class="ranking-track"><span class="ranking-bar"></span></span><span class="ranking-value"></span>`;
     bar.querySelector(".ranking-name").textContent = p.provinsi;
     bar.querySelector(".ranking-bar").style.width = `${FP.value(p) / max * 100}%`;

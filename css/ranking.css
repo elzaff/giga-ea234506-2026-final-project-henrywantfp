@@ -32,3 +32,11 @@ button.ranking-row {
   cursor: pointer;
 }
 button.ranking-row:hover { background: var(--canvas); }
+
+/* The selection is marked three ways, so it never depends on colour alone:
+   a thick rule on the left, a bold name and the accent fill. Every other bar fades. */
+.has-selection .ranking-bar { opacity: 0.3; }
+.has-selection .ranking-row:not(.is-selected) { color: var(--text-muted); }
+.ranking-row.is-selected { box-shadow: inset 5px 0 0 var(--highlight); }
+.ranking-row.is-selected .ranking-name { font-weight: 700; }
+.ranking-row.is-selected .ranking-bar { opacity: 1; background: var(--highlight); }
