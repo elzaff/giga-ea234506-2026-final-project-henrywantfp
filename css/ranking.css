@@ -35,8 +35,17 @@ button.ranking-row:hover { background: var(--canvas); }
 
 /* The selection is marked three ways, so it never depends on colour alone:
    a thick rule on the left, a bold name and the accent fill. Every other bar fades. */
-.has-selection .ranking-bar { opacity: 0.3; }
+/* 0.75 keeps the faded bars at 3:1 against the panel */
+.has-selection .ranking-bar { opacity: 0.75; }
 .has-selection .ranking-row:not(.is-selected) { color: var(--text-muted); }
 .ranking-row.is-selected { box-shadow: inset 5px 0 0 var(--highlight); }
 .ranking-row.is-selected .ranking-name { font-weight: 700; }
 .ranking-row.is-selected .ranking-bar { opacity: 1; background: var(--highlight); }
+
+/* narrow screens: the bar gets its own line, so its length stays readable */
+@media (max-width: 600px) {
+  .ranking-row { grid-template: "name value" "bar bar" / 1fr auto; gap: 2px 8px; padding-block: 6px; }
+  .ranking-name { grid-area: name; }
+  .ranking-track { grid-area: bar; }
+  .ranking-value { grid-area: value; }
+}
