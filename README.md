@@ -5,7 +5,7 @@
 **Due (Final Project, 15%):** Tue 15 Dec 2026, 23:59 WIB. The last commit before the freeze counts.
 **Demo and defence:** Wed 16 Dec 2026, from 09:40 WIB. Our proposed slot is 10:16.
 
-> **Status, 12 Dec 2026:** planning is done and the work is split into [14 issues](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues). The shared state, sort and group controls, ranking, province map and national trend are implemented in this checkout. Detail, island group, table, user tests and live URL are still pending.
+> **Status, 13 Dec 2026:** planning is done and the work is split into [14 issues](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues). The shared state, sort and island group controls, province ranking, map, detail panel, data table and national trend are implemented in this checkout. User testing and the live URL are still pending.
 
 ## Team
 
@@ -89,10 +89,10 @@ These are proposed tasks. The final wording is fixed in [D5](https://github.com/
 
 | Technique | What the reader does | What changes | Tasks |
 | --- | --- | --- | --- |
-| Linked selection | Selects a province on the map or in the ranking | The same province is highlighted on the map and in the ranking | T3 |
+| Linked selection | Selects a province on the map, ranking or data table | The same province is highlighted across the map, ranking, detail panel and table | T3 |
 | Details on demand | Reads the panel after selecting | Exact values, shares, buses per 1,000 and rank | T1, T3 |
 | Sort | Chooses total, buses per 1,000, or the share of one type | All 38 provinces change order | T2, T4, T5 |
-| Filter | Chooses an island group | Only that group stays in the ranking and table | T4 |
+| Filter | Chooses an island group | The map fades provinces outside the group; ranking and table show only that group | T4 |
 
 **Second path, without sight or touch:** every control works with the keyboard. A data table follows the current sort and filter, and a text summary announces each change to screen readers. The full interaction map will be in `docs/INTERACTION_MAP.md`.
 

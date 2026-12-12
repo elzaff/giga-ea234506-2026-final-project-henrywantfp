@@ -3,12 +3,11 @@
 .trend-chart h3 { margin: 0 0 4px; }
 .trend-summary { margin: 0 0 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .trend-instruction { margin: 0 0 12px; color: var(--text-muted); }
-.trend-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 8px; padding: 0; list-style: none; }
-.trend-legend li { display: inline-flex; align-items: center; gap: 7px; }
-.trend-swatch { width: 12px; height: 12px; border-radius: 2px; }
 .trend-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
 .trend-gridline { stroke: var(--hairline); stroke-width: 1; }
 .trend-tick, .trend-year { fill: var(--text-muted); font: 12px var(--font); }
+.trend-series-leader { fill: none; stroke-width: 1.5; }
+.trend-series-label { font: 12px var(--font); }
 .trend-year-target { cursor: pointer; transition: opacity 140ms ease; }
 .trend-year-target.is-muted { opacity: .22; }
 .trend-bar-hit { fill: transparent; stroke: none; }

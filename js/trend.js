@@ -9,12 +9,22 @@
     { key: "trucks", name: "Trucks", column: 3, color: "var(--truck)" },
     { key: "motorcycles", name: "Motorcycles", column: 4, color: "var(--motorcycle)" }
   ];
-  const width = 780, height = 230;
-  const left = 80, right = 720, top = 20, bottom = 178;
+  const width = 900, height = 230;
+  const left = 80, right = 660, top = 20, bottom = 178;
   const maxY = 180000000;
   let selectedYear = null;
 
-  FP.subscribe(render);
+  // Any dashboard reset or province/filter change clears the year selection too.
+  FP.subscribe(() => {
+    selectedYear = null;
+    render();
+  });
+  document.getElementById("reset").addEventListener("click", () => {
+    // FP.reset() emits no update when the dashboard is already at its defaults,
+    // so clear a trend-only selection here as well.
+    selectedYear = null;
+    render();
+  });
 
   function render() {
     const section = document.createElement("section");
@@ -29,17 +39,6 @@
     const instruction = document.createElement("p");
     instruction.className = "trend-instruction";
     instruction.textContent = "Select a year’s bar to see the count for each vehicle type.";
-    const legend = document.createElement("ul");
-    legend.className = "trend-legend";
-    for (const type of types) {
-      const item = document.createElement("li");
-      const swatch = document.createElement("span");
-      swatch.className = "trend-swatch";
-      swatch.style.backgroundColor = type.color;
-      swatch.setAttribute("aria-hidden", "true");
-      item.append(swatch, document.createTextNode(type.name));
-      legend.append(item);
-    }
     const tooltip = document.createElement("div");
     tooltip.className = "trend-tooltip";
     tooltip.hidden = true;
@@ -48,10 +47,13 @@
 
     const svg = el("svg", {
       viewBox: `0 0 ${width} ${height}`,
-      role: "img",
-      "aria-label": "Stacked annual bars for four vehicle types in Indonesia, 2015 to 2025, with a line showing the national total"
+      role: "group",
+      "aria-labelledby": "trend-svg-title trend-svg-desc"
     });
-    svg.append(el("desc", {}, "Each bar shows passenger cars, buses, trucks and motorcycles stacked by year. A line connects the annual national totals."));
+    svg.append(
+      el("title", { id: "trend-svg-title" }, "National vehicle fleet by year, 2015 to 2025"),
+      el("desc", { id: "trend-svg-desc" }, "Each stacked bar shows passenger cars, buses, trucks and motorcycles. Direct labels identify the four segments at 2025. A line connects the annual national totals. Activate a year bar for its exact counts.")
+    );
 
     for (const tick of [0, 60000000, 120000000, 180000000]) {
       const y = yOf(tick);
@@ -62,6 +64,7 @@
     const step = (right - left) / (HISTORY.length - 1);
     const barWidth = Math.min(30, step * 0.46);
     const totals = [];
+    let lastSegments = [];
     HISTORY.forEach((row, index) => {
       const year = row[0];
       const x = left + index * step;
@@ -73,12 +76,13 @@
         "data-year": year,
         "aria-label": `${year}, total ${row[5].toLocaleString("en-US")}. Show counts by type.`
       });
-      bar.append(el("title", {}, String(year)));
       let accumulated = 0;
+      const segments = [];
       for (const type of types) {
         const value = row[type.column];
         const segmentHeight = value / maxY * (bottom - top);
         const y = yOf(accumulated + value);
+        segments.push({ type, centerY: y + segmentHeight / 2 });
         bar.append(el("rect", {
           x: x - barWidth / 2,
           y,
@@ -89,6 +93,7 @@
         }));
         accumulated += value;
       }
+      if (index === HISTORY.length - 1) lastSegments = segments;
       totals.push(`${x},${yOf(row[5])}`);
       svg.append(el("text", { x, y: bottom + 20, class: "trend-year", "text-anchor": "middle" }, String(year)));
 
@@ -113,12 +118,30 @@
       svg.append(bar);
     });
 
+    // Label the final stack directly. Leader lines separate the tiny bus and truck
+    // segments so every vehicle type remains readable without a detached legend.
+    const labelY = { cars: 169, buses: 202, trucks: 185 };
+    for (const { type, centerY } of lastSegments) {
+      const targetY = labelY[type.key] ?? centerY;
+      svg.append(el("polyline", {
+        points: `${right + barWidth / 2},${centerY} 692,${centerY} 702,${targetY}`,
+        class: "trend-series-leader",
+        style: `stroke:${type.color}`
+      }));
+      svg.append(el("text", {
+        x: 710,
+        y: targetY + 4,
+        class: "trend-series-label",
+        style: `fill:${type.color}`
+      }, type.name));
+    }
+
     svg.append(el("polyline", { points: totals.join(" "), class: "trend-total-line" }));
     HISTORY.forEach((row, index) => {
       const x = left + index * step;
       svg.append(el("circle", { cx: x, cy: yOf(row[5]), r: 3.5, class: "trend-total-point" }));
     });
-    section.append(heading, summary, instruction, legend, svg, tooltip);
+    section.append(heading, summary, instruction, svg, tooltip);
     root.replaceChildren(section);
   }
 

@@ -38,22 +38,7 @@ button.ranking-row:hover { background: var(--canvas); }
 /* 0.75 keeps the faded bars at 3:1 against the panel */
 .has-selection .ranking-bar { opacity: 0.75; }
 .has-selection .ranking-row:not(.is-selected) { color: var(--text-muted); }
-.ranking-row.is-selected {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgb(17 17 17 / 10%) 0,
-    transparent 4px,
-    transparent calc(100% - 4px),
-    rgb(17 17 17 / 8%) 100%
-  ), var(--surface);
-  border-radius: 4px;
-  box-shadow:
-    inset 5px 0 0 var(--highlight),
-    inset -2px 0 2px rgb(17 17 17 / 12%),
-    inset -1px 0 0 rgb(17 17 17 / 8%);
-}
+.ranking-row.is-selected { box-shadow: inset 5px 0 0 var(--highlight); }
 .ranking-row.is-selected .ranking-name { font-weight: 700; }
 .ranking-row.is-selected .ranking-bar { opacity: 1; background: var(--highlight); }
 
