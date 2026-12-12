@@ -1,0 +1,44 @@
+/* owner: elzaff · issue M1 */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0 auto;
+  max-width: 1200px;
+  padding: 32px 16px;
+  background: var(--canvas);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--font);
+}
+
+h1 { margin: 0; font-size: 2rem; font-weight: 300; line-height: 1.25; letter-spacing: -0.02em; }
+h2 { margin: 0 0 16px; font-size: 1.5rem; font-weight: 300; line-height: 1.4; }
+h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 400; }
+p { margin: 0; }
+header p, footer p { margin-top: 8px; max-width: 70ch; color: var(--text-muted); }
+
+:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+
+.skip { position: absolute; left: 16px; top: -100px; padding: 12px 16px; background: var(--surface); color: var(--text); }
+.skip:focus { top: 8px; }
+
+main { display: grid; gap: 48px; margin: 32px 0 48px; }
+
+.panel { min-width: 0; padding: 24px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 4px; }
+
+/* Map, ranking and detail answer the same question, so they stay in view together. */
+.explore { display: grid; gap: 16px; min-width: 0; }
+.explore > h2 { margin: 0; }
+
+@media (min-width: 900px) {
+  body { padding: 32px 48px; }
+  .explore {
+    grid-template-columns: 3fr 2fr;
+    grid-template-rows: auto auto auto 1fr;
+    grid-template-areas: "title title" "controls controls" "map ranking" "detail ranking";
+  }
+  .explore > h2 { grid-area: title; }
+  #controls { grid-area: controls; }
+  .panel-map { grid-area: map; }
+  .panel-ranking { grid-area: ranking; }
+  .panel-detail { grid-area: detail; }
+}

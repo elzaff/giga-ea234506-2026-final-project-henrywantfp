@@ -1,0 +1,17 @@
+/* owner: elzaff · issue M1 */
+#controls { display: flex; flex-wrap: wrap; align-items: end; gap: 16px; }
+#controls label { display: block; margin-bottom: 4px; font-size: 0.875rem; }
+
+#controls select,
+#controls button {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 12px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--control-border);
+  border-radius: 4px;
+  font: inherit;
+  cursor: pointer;
+}
+#controls button:hover { border-color: var(--text); }
