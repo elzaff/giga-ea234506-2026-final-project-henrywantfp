@@ -1,1 +1,37 @@
 /* owner: Sjankaczar · issue M2 */
+.map-caption, .trend-note { color: var(--text-muted); font-size: .875rem; }
+.map-caption { margin: 0 0 12px; }
+.province-map { display: block; width: 100%; max-height: 480px; }
+.province-shape {
+  fill: var(--map-3);
+  stroke: var(--map-line);
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  cursor: pointer;
+  transition: opacity 120ms ease, fill 120ms ease;
+}
+.province-shape:hover { stroke: var(--map-line); stroke-width: 1.1; filter: brightness(.82); }
+.province-shape:focus { outline: none; }
+.province-shape.map-class-1 { fill: var(--map-1); }
+.province-shape.map-class-2 { fill: var(--map-2); }
+.province-shape.map-class-3 { fill: var(--map-3); }
+.province-shape.map-class-4 { fill: var(--map-4); }
+.province-shape.map-class-5 { fill: var(--map-5); }
+.province-map.has-selection .province-shape:not(.is-selected) { opacity: .45; }
+.province-shape.is-outside-group { opacity: .2; }
+.province-shape.is-selected { fill: var(--highlight); stroke: var(--highlight); stroke-width: 3; }
+/* Keep keyboard focus distinct from the blue fill used for selection. */
+.province-shape:focus-visible { stroke: #ffbf00; stroke-width: 4; }
+.map-legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.map-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.map-swatch { flex: 0 0 16px; height: 16px; border: 1px solid var(--map-line); }
+.map-swatch.map-class-1 { background: var(--map-1); }
+.map-swatch.map-class-2 { background: var(--map-2); }
+.map-swatch.map-class-3 { background: var(--map-3); }
+.map-swatch.map-class-4 { background: var(--map-4); }
+.map-swatch.map-class-5 { background: var(--map-5); }
+@media (max-width: 620px) {
+  .map-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

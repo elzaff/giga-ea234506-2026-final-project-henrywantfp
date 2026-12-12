@@ -1,1 +1,27 @@
 /* owner: Sjankaczar · issue M2 */
+.trend-chart { position: relative; }
+.trend-chart h3 { margin: 0 0 4px; }
+.trend-summary { margin: 0 0 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.trend-instruction { margin: 0 0 12px; color: var(--text-muted); }
+.trend-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 8px; padding: 0; list-style: none; }
+.trend-legend li { display: inline-flex; align-items: center; gap: 7px; }
+.trend-swatch { width: 12px; height: 12px; border-radius: 2px; }
+.trend-chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.trend-gridline { stroke: var(--hairline); stroke-width: 1; }
+.trend-tick, .trend-year { fill: var(--text-muted); font: 12px var(--font); }
+.trend-year-target { cursor: pointer; transition: opacity 140ms ease; }
+.trend-year-target.is-muted { opacity: .22; }
+.trend-bar-hit { fill: transparent; stroke: none; }
+.trend-year-target:focus { outline: none; }
+.trend-year-target:focus-visible .trend-bar-hit { stroke: var(--highlight); stroke-width: 1.5; }
+.trend-total-line { fill: none; stroke: var(--text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; pointer-events: none; }
+.trend-total-point { fill: var(--text); stroke: var(--surface); stroke-width: 1.5; pointer-events: none; }
+.trend-tooltip { position: absolute; z-index: 2; width: max-content; max-width: min(280px, calc(100% - 16px)); padding: 10px 12px; border: 1px solid var(--hairline); border-radius: 4px; background: var(--surface); color: var(--text); box-shadow: 0 3px 10px rgb(17 17 17 / 16%); font-variant-numeric: tabular-nums; }
+.trend-tooltip[hidden] { display: none; }
+.trend-tooltip > strong { display: block; margin-bottom: 5px; }
+.trend-tooltip-row { display: flex; justify-content: space-between; gap: 16px; }
+.trend-tooltip-total { margin-top: 5px; padding-top: 5px; border-top: 1px solid var(--hairline); font-weight: 600; }
+@media (max-width: 600px) {
+  .trend-chart { overflow-x: auto; }
+  .trend-chart svg { min-width: 650px; }
+}
