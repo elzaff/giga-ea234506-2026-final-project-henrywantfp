@@ -18,3 +18,17 @@
 .ranking-track { height: 14px; }
 .ranking-bar { display: block; height: 100%; min-width: 1px; background: var(--map-4); }
 .ranking-value { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* every bar is a button: reset the browser look, keep the global focus outline */
+button.ranking-row {
+  margin: 0;
+  background: none;
+  color: inherit;
+  border: 0;
+  border-radius: 2px;
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+button.ranking-row:hover { background: var(--canvas); }
