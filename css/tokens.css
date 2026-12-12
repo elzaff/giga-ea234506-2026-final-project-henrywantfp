@@ -1,0 +1,30 @@
+/* owner: henray404 · issue M3
+   Temporary values so every module can start. M3 replaces them; keep the names. */
+:root {
+  /* page */
+  --canvas: #faf9f6;
+  --surface: #ffffff;
+  --text: #111111;
+  --text-muted: #585858;
+  --hairline: #dedbd6;
+  --control-border: #767676;
+
+  /* vehicle types: categories, so different hues, never one light-to-dark ramp */
+  --motorcycle: #8a6a00;
+  --car: #d55e00;
+  --truck: #00805d;
+  --bus: #b4508a;
+
+  /* map: one grey ramp, light = few, dark = many, so the one highlight stands out */
+  --map-1: #ebe7e0;
+  --map-2: #c9c3b9;
+  --map-3: #a09a90;
+  --map-4: #716c64;
+  --map-5: #3d3a35;
+  --map-line: #767676;
+
+  /* the selected province, and nothing else */
+  --highlight: #0007cb;
+
+  --font: Inter, system-ui, sans-serif;
+}
