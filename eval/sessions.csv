@@ -1,1 +1,1 @@
-session_id,round,date,facilitator_code,device,input_mode,consent,build_commit
+session_id,phase,round,date,start_time,setting,input_mode,build_commit,age_18_plus,not_in_ea234506,consent_verbal,team_present,notes
