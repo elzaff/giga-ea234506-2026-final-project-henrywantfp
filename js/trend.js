@@ -10,13 +10,14 @@
     { key: "motorcycles", name: "Motorcycles", column: 4, color: "var(--motorcycle)" }
   ];
   const width = 900, height = 230;
-  const left = 80, right = 660, top = 20, bottom = 178;
+  const left = 80, right = 840, top = 20, bottom = 178;
   const maxY = 180000000;
   let selectedYear = null;
 
-  // Any dashboard reset or province/filter change clears the year selection too.
+  // A province, filter or sort change only redraws the chart. The chosen year
+  // stays selected, and render() reopens its tooltip so the muted bars always
+  // have a visible explanation. Reset clears the year: it restores the start view.
   FP.subscribe(() => {
-    selectedYear = null;
     render();
   });
   document.getElementById("reset").addEventListener("click", () => {
@@ -39,6 +40,17 @@
     const instruction = document.createElement("p");
     instruction.className = "trend-instruction";
     instruction.textContent = "Select a year’s bar to see the count for each vehicle type.";
+    const legend = document.createElement("ul");
+    legend.className = "trend-legend";
+    for (const type of types) {
+      const item = document.createElement("li");
+      const swatch = document.createElement("span");
+      swatch.className = "trend-swatch";
+      swatch.style.backgroundColor = type.color;
+      swatch.setAttribute("aria-hidden", "true");
+      item.append(swatch, document.createTextNode(type.name));
+      legend.append(item);
+    }
     const tooltip = document.createElement("div");
     tooltip.className = "trend-tooltip";
     tooltip.hidden = true;
@@ -52,7 +64,7 @@
     });
     svg.append(
       el("title", { id: "trend-svg-title" }, "National vehicle fleet by year, 2015 to 2025"),
-      el("desc", { id: "trend-svg-desc" }, "Each stacked bar shows passenger cars, buses, trucks and motorcycles. Direct labels identify the four segments at 2025. A line connects the annual national totals. Activate a year bar for its exact counts.")
+      el("desc", { id: "trend-svg-desc" }, "Each stacked bar shows passenger cars, buses, trucks and motorcycles, in the order of the colour legend. A line connects the annual national totals. Activate a year bar for its exact counts.")
     );
 
     for (const tick of [0, 60000000, 120000000, 180000000]) {
@@ -64,7 +76,6 @@
     const step = (right - left) / (HISTORY.length - 1);
     const barWidth = Math.min(30, step * 0.46);
     const totals = [];
-    let lastSegments = [];
     HISTORY.forEach((row, index) => {
       const year = row[0];
       const x = left + index * step;
@@ -77,12 +88,10 @@
         "aria-label": `${year}, total ${row[5].toLocaleString("en-US")}. Show counts by type.`
       });
       let accumulated = 0;
-      const segments = [];
       for (const type of types) {
         const value = row[type.column];
         const segmentHeight = value / maxY * (bottom - top);
         const y = yOf(accumulated + value);
-        segments.push({ type, centerY: y + segmentHeight / 2 });
         bar.append(el("rect", {
           x: x - barWidth / 2,
           y,
@@ -93,7 +102,6 @@
         }));
         accumulated += value;
       }
-      if (index === HISTORY.length - 1) lastSegments = segments;
       totals.push(`${x},${yOf(row[5])}`);
       svg.append(el("text", { x, y: bottom + 20, class: "trend-year", "text-anchor": "middle" }, String(year)));
 
@@ -118,31 +126,22 @@
       svg.append(bar);
     });
 
-    // Label the final stack directly. Leader lines separate the tiny bus and truck
-    // segments so every vehicle type remains readable without a detached legend.
-    const labelY = { cars: 169, buses: 202, trucks: 185 };
-    for (const { type, centerY } of lastSegments) {
-      const targetY = labelY[type.key] ?? centerY;
-      svg.append(el("polyline", {
-        points: `${right + barWidth / 2},${centerY} 692,${centerY} 702,${targetY}`,
-        class: "trend-series-leader",
-        style: `stroke:${type.color}`
-      }));
-      svg.append(el("text", {
-        x: 710,
-        y: targetY + 4,
-        class: "trend-series-label",
-        style: `fill:${type.color}`
-      }, type.name));
-    }
-
     svg.append(el("polyline", { points: totals.join(" "), class: "trend-total-line" }));
     HISTORY.forEach((row, index) => {
       const x = left + index * step;
       svg.append(el("circle", { cx: x, cy: yOf(row[5]), r: 3.5, class: "trend-total-point" }));
     });
-    section.append(heading, summary, instruction, svg, tooltip);
+    // The legend sits under the chart, like the map's class legend, so an open
+    // tooltip above a bar can never cover it.
+    section.append(heading, summary, instruction, svg, legend, tooltip);
     root.replaceChildren(section);
+    // The chart is rebuilt on every dashboard change, so restore the tooltip
+    // for the year that is still selected instead of leaving its bars muted
+    // with no visible counts.
+    if (selectedYear !== null) {
+      const target = svg.querySelector(`[data-year="${selectedYear}"]`);
+      if (target) showTooltip(selectedYear, target, section, tooltip);
+    }
   }
 
   function toggleYear(year, target, svg, section, tooltip) {
@@ -190,12 +189,16 @@
 
     const sectionBox = section.getBoundingClientRect();
     const targetBox = target.getBoundingClientRect();
-    const leftInSection = targetBox.left - sectionBox.left + targetBox.width / 2;
-    const topInSection = targetBox.top - sectionBox.top;
+    const gap = 8;
     const tooltipWidth = tooltip.offsetWidth;
-    const leftPosition = Math.max(8, Math.min(leftInSection - tooltipWidth / 2, section.clientWidth - tooltipWidth - 8));
+    const tooltipHeight = tooltip.offsetHeight;
+
+    // Open above the selected bar, centred on it, and keep it inside the chart.
+    const barCenter = targetBox.left - sectionBox.left + targetBox.width / 2;
+    const leftPosition = Math.max(gap, Math.min(barCenter - tooltipWidth / 2, section.clientWidth - tooltipWidth - gap));
+    const topPosition = Math.max(gap, targetBox.top - sectionBox.top - tooltipHeight - gap);
     tooltip.style.left = `${leftPosition}px`;
-    tooltip.style.top = `${Math.max(8, topInSection - tooltip.offsetHeight - 8)}px`;
+    tooltip.style.top = `${topPosition}px`;
   }
 
   function yOf(value) { return bottom - value / maxY * (bottom - top); }

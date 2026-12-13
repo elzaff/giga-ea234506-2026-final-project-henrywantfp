@@ -105,7 +105,7 @@ These are proposed tasks. The final wording is fixed in [D5](https://github.com/
 | Ranking | Position and bar length, starting at zero, sorted | The most accurate channels for comparing values |
 | Map | One hue from light to dark, 5 fixed classes: 0–500,000; 500,001–1,000,000; 1,000,001–3,000,000; 3,000,001–5,000,000; and over 5,000,000 | Total is ordered data. Fixed ranges make the same vehicle counts comparable across provinces. The map shows where; the ranking shows how much |
 | National trend | Stacked annual bars by vehicle type with a connected national-total line; select a year for its vehicle counts | The stacked bars compare the national fleet composition over time, while the line shows the total trend. This is a national trend, not province-level growth. |
-| Vehicle types | Different hues with direct labels | Types are categories, so one light-to-dark ramp would suggest an order that does not exist |
+| Vehicle types | Different hues with a colour-swatch legend | Types are categories, so one light-to-dark ramp would suggest an order that does not exist |
 | Buses per 1,000 | Its own chart | Buses are about 0.2% of the fleet and disappear inside a stacked bar |
 | Selected province | Outline and accent colour, the rest faded | It stands out at once and does not depend on colour alone |
 
