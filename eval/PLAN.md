@@ -106,7 +106,7 @@ Add rows only after a real session. Pull before adding, push right after.
 ## Before round 1
 
 - [ ] Check the myITS brief for a required format for the evaluation data, and adjust the columns here if it has one (log the change).
-- [ ] Pilot one full session with a team member, record it as `P01` with `phase` = `pilot`, and write the result in the log. It never counts as a participant.
+- [x] Pilot one full session with a team member, record it as `P01` with `phase` = `pilot`, and write the result in the log. It never counts as a participant.
 - [ ] Lock the tasks. No task is added or reworded after the first main session.
 
 ## Log of ambiguous cases and changes
@@ -118,3 +118,4 @@ Add rows only after a real session. Pull before adding, push right after.
 | 2026-12-13 | – | T5: the island group chart shows Maluku first (89.0% motorcycles), so a participant may answer with an island group. | Maluku scores 0. The question asks for a province, and the answer is Nusa Tenggara Barat. |
 | 2026-12-13 | – | Before any session: the wording read aloud is now Indonesian, and the CSV columns follow Assignment 3. | Tasks, answers, order and scoring rules did not change. |
 | 2026-12-13 | – | Before any session: participants may open the page on their own laptop and share the window in a call. | Allowed, with `-remote` in `setting`. The facilitator still reads the tasks, keeps the time and takes the notes. |
+| 2026-12-13 | P01 | Pilot session (8 min, remote, build `bd16181`): 5/5 correct (10–29 s, 2 errors in T1 and T4, SEQ 4–7). Consent script, task wording and 90 s limit were clear with no hints; English labels ("share", "Passenger car") needed a brief pause, and T4 keyboard focus visited faded map provinces and reset the Sumatera filter when Enter was pressed on Bali. | Protocol and tasks kept unchanged for round 1; `P01` recorded with `phase=pilot` and excluded from participant counts. |
