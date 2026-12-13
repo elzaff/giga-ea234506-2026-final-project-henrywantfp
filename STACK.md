@@ -74,4 +74,4 @@ node tests/state.test.js
 | 2026-12-13 | `node tests/state.test.js` | `state.test.js: ok` |
 | | Fresh clone by a member other than the owner, following only the README | To do |
 | 2026-12-13 | Live URL https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/ in Chrome | Page and all scripts load (HTTP 200), no console errors, 38 ranking rows, map drawn, Kalimantan Barat shows 1,940 buses |
-| | Live URL opened on another device in incognito mode | To do |
+| 2026-12-13 | Live URL opened on a phone in an incognito window, by ilena031 | The page opened and worked |
