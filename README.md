@@ -127,14 +127,23 @@ Two problems from Assignment 2 that we fix here: trucks and buses had a contrast
 
 ## 7 · How to run
 
-> Planned. `index.html` arrives with [M1](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/1), and these steps will be tested on a fresh clone in [D4](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/9).
+> Nothing to install. Checked on a fresh clone with the network blocked on 13 Dec 2026; details, limits and rejected alternatives are in [`STACK.md`](STACK.md).
 
-1. Clone or download this repository.
-2. Open `index.html` in a browser.
+1. Clone or download this repository (**Code → Download ZIP** works too, then unzip it).
+
+   ```bash
+   git clone https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp.git
+   ```
+
+2. Open `index.html` in a current browser (Chrome, Edge, Firefox or Safari). Double-clicking it is enough.
 
 The build uses plain HTML, SVG and JavaScript. It needs no installation, no build step and no internet connection.
 
-**Live build:** not deployed yet.
+Optional: serve it locally with `python3 -m http.server 8000` and open <http://localhost:8000>, or check the data and shared state with `node tests/state.test.js` (Node.js 18 or newer).
+
+**Live build:** not deployed yet. GitHub Pages from `main` (root) is being turned on by the repository owner; the URL goes here once it opens.
+
+**Data sources:** BPS, _Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit)_, 2015 to 2025 (§2). Province boundaries: [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026) (§11).
 
 **Planned structure:**
 
