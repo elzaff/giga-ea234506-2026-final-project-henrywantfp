@@ -10,6 +10,7 @@ This plan is fixed before the first participant. Round 1 and round 2 use the sam
 - One facilitator per session, who reads [CONSENT.md](CONSENT.md) and the task wording word for word and gives no hints. If a second member is there, they keep the time and count the errors. Use a stopwatch; never estimate a time afterwards.
 - The consent script, the tasks and the ease question are read in Indonesian. The English lines are translations for the report; read them only if the participant prefers English, and write that in `notes`.
 - A laptop with a physical keyboard and a mouse or trackpad, so that T4 can be done with the keyboard only. The browser window is at least 1280 px wide.
+- A session can be in person or remote. In a remote session the participant opens a single-file HTML copy of the same build on their own laptop and shares only that window in a call. The file is sent after consent. The call is not recorded.
 - The build is the commit written in `build_commit`. Open `index.html` fresh (reload) before the session.
 
 ## Session, about 7 minutes
@@ -74,7 +75,7 @@ The column names follow the two data files of Assignment 3, so the group already
 | `round` | `1` or `2`; `na` for a pilot |
 | `date` | `YYYY-MM-DD` |
 | `start_time` | `HH:MM`, 24-hour, WIB |
-| `setting` | device and operating system, e.g. `laptop-windows` |
+| `setting` | device and operating system, e.g. `laptop-windows`; add `-remote` for a session by call, e.g. `laptop-windows-remote` |
 | `input_mode` | `mouse`, `trackpad` or `touch`, for T1–T3 and T5 |
 | `build_commit` | short commit hash of the build that was tested |
 | `age_18_plus` | `yes`. Anyone under 18 does not take part |
@@ -116,3 +117,4 @@ Add rows only after a real session. Pull before adding, push right after.
 | 2026-12-12 | – | T3 can be answered from the ranking (sorted by passenger car share) or from the detail panel. | Both paths are fine; only the answer is scored. |
 | 2026-12-13 | – | T5: the island group chart shows Maluku first (89.0% motorcycles), so a participant may answer with an island group. | Maluku scores 0. The question asks for a province, and the answer is Nusa Tenggara Barat. |
 | 2026-12-13 | – | Before any session: the wording read aloud is now Indonesian, and the CSV columns follow Assignment 3. | Tasks, answers, order and scoring rules did not change. |
+| 2026-12-13 | – | Before any session: participants may open the page on their own laptop and share the window in a call. | Allowed, with `-remote` in `setting`. The facilitator still reads the tasks, keeps the time and takes the notes. |
