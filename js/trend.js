@@ -10,7 +10,7 @@
     { key: "motorcycles", name: "Motorcycles", column: 4, color: "var(--motorcycle)" }
   ];
   const width = 900, height = 230;
-  const left = 80, right = 840, top = 20, bottom = 178;
+  const left = 80, right = 740, top = 20, bottom = 178;
   const maxY = 180000000;
   let selectedYear = null;
 
@@ -131,6 +131,16 @@
       const x = left + index * step;
       svg.append(el("circle", { cx: x, cy: yOf(row[5]), r: 3.5, class: "trend-total-point" }));
     });
+    // Direct labels for the 2025 stack, to the right of the bars, aligned
+    // with each segment. Buses are skipped because its band is under 1px.
+    const lastRow = HISTORY[HISTORY.length - 1];
+    const bounds = [0];
+    for (const type of types) bounds.push(bounds[bounds.length - 1] + lastRow[type.column]);
+    for (let i = 0; i < types.length; i++) {
+      if (types[i].key === "buses") continue;
+      const y = (yOf(bounds[i]) + yOf(bounds[i + 1])) / 2;
+      svg.append(el("text", { x: 765, y, class: "trend-type-label" }, types[i].name));
+    }
     // The legend sits under the chart, like the map's class legend, so an open
     // tooltip above a bar can never cover it.
     section.append(heading, summary, instruction, svg, legend, tooltip);
