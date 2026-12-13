@@ -20,14 +20,30 @@
 .province-shape.map-class-4 { fill: var(--map-4); }
 .province-shape.map-class-5 { fill: var(--map-5); }
 .province-map.has-selection .province-shape:not(.is-selected):not(.is-outside-group) { opacity: .45; }
-.province-shape.is-outside-group { opacity: .2; }
+.province-shape.is-outside-group { opacity: .1; }
 .province-shape.is-selected { fill: var(--highlight); stroke: var(--highlight); stroke-width: 3; }
-/* Keep keyboard focus distinct from the blue fill used for selection. */
+/* A bright inner halo and dark outer halo make keyboard focus read as a double outline. */
 .province-shape:focus-visible {
-  stroke: #ffbf00;
-  stroke-width: 4;
-  filter: drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #17202a);
+  stroke: var(--highlight);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #17202a);
 }
+/* Keep mouse selection visible without changing its blue fill. */
+.province-shape.is-selected { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #17202a); }
+/* Selection and focus rings are drawn again in their own groups, after every
+   province, so neighbouring shapes never paint over them. Each ring is two
+   parallel lines: a dark stroke with a white core cutting it in half. */
+.map-outline { pointer-events: none; }
+.map-outline path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.map-outline .outline-base { stroke: #17202a; stroke-width: 5.2; }
+.map-outline .outline-gap { stroke: #fff; stroke-width: 1.4; }
+.map-outline.is-focused .outline-base { stroke-width: 4.6; }
+.map-outline.is-focused .outline-gap { stroke-width: 1.2; }
 .map-legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
 .map-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: .75rem; font-variant-numeric: tabular-nums; }
 .map-swatch { flex: 0 0 16px; height: 16px; border: 1px solid var(--map-line); }

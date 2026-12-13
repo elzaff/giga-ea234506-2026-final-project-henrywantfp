@@ -20,6 +20,9 @@
   const minX = Math.min(...xs), maxX = Math.max(...xs);
   const minY = Math.min(...ys), maxY = Math.max(...ys);
   const pad = 35;
+  const ringPath = feature => feature.rings
+    .map(ring => ring.map(([x, y], i) => `${i ? "L" : "M"}${x},${-y}`).join(" ") + " Z")
+    .join(" ");
 
   function toggleSelection(name) {
     FP.set({ selected: FP.state.selected === name ? null : name });
@@ -50,10 +53,13 @@
     const desc = svgElement("desc", { id: "map-svg-desc" }, "Five fixed vehicle-count classes: 0 to 500,000; 500,001 to 1,000,000; 1,000,001 to 3,000,000; 3,000,001 to 5,000,000; and over 5,000,000. Select a province with a mouse or keyboard to highlight it across the dashboard. The selected province can be selected again to clear it.");
     svg.append(title, desc);
 
+    const selectedFeature = state.selected
+      ? features.find(({ province }) => province.provinsi === state.selected)?.feature
+      : null;
     for (const { feature, province } of features) {
       const rank = classOf(province.total);
       const path = svgElement("path", {
-        d: feature.rings.map(ring => ring.map(([x, y], i) => `${i ? "L" : "M"}${x},${-y}`).join(" ") + " Z").join(" "),
+        d: ringPath(feature),
         class: `province-shape map-class-${rank}`,
         "data-province": province.provinsi,
         tabindex: "0",
@@ -67,6 +73,37 @@
       path.classList.toggle("is-outside-group", state.group !== "all" && province.group !== state.group);
       svg.append(path);
     }
+
+    // Selection and focus rings are drawn again in their own groups, after
+    // every province, so a later neighbour can no longer paint over the ring.
+    // Each ring is two parallel lines: a dark stroke with a white core.
+    const outlineGroup = kind => {
+      const group = svgElement("g", { class: `map-outline is-${kind}`, "aria-hidden": "true" });
+      group.append(
+        svgElement("path", { class: "outline-base", fill: "none", "fill-rule": "evenodd" }),
+        svgElement("path", { class: "outline-gap", fill: "none", "fill-rule": "evenodd" })
+      );
+      return group;
+    };
+    const selectionOutline = outlineGroup("selected");
+    const focusOutline = outlineGroup("focused");
+    const setOutline = (group, feature) => {
+      const d = feature ? ringPath(feature) : "";
+      for (const path of group.children) path.setAttribute("d", d);
+    };
+    setOutline(selectionOutline, selectedFeature);
+    svg.append(selectionOutline, focusOutline);
+
+    const drawFocusOutline = () => {
+      const el = document.activeElement;
+      const name = el && svg.contains(el) && el.matches(":focus-visible") ? el.dataset.province : null;
+      setOutline(focusOutline, name ? features.find(({ province }) => province.provinsi === name)?.feature : null);
+    };
+    svg.addEventListener("focusin", drawFocusOutline);
+    svg.addEventListener("focusout", event => {
+      if (event.relatedTarget && svg.contains(event.relatedTarget)) return;
+      focusOutline.setAttribute("d", "");
+    });
 
     const legend = document.createElement("ol");
     legend.className = "map-legend";
