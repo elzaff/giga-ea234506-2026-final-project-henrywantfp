@@ -1,5 +1,4 @@
-/* owner: henray404 · issue M3
-   Temporary values so every module can start. M3 replaces them; keep the names. */
+/* owner: henray404 · issue M3 · colours for every module; keep the names */
 :root {
   /* page */
   --canvas: #faf9f6;
@@ -9,11 +8,13 @@
   --hairline: #dedbd6;
   --control-border: #767676;
 
-  /* vehicle types: categories, so different hues, never one light-to-dark ramp */
-  --motorcycle: #8a6a00;
-  --car: #d55e00;
-  --truck: #00805d;
-  --bus: #b4508a;
+  /* vehicle types: categories, so different hues, never one light-to-dark ramp.
+     Each is at least 3:1 on white, and every pair stays apart in simulated
+     protanopia, deuteranopia and tritanopia. See docs/COLOUR_CHECK.md. */
+  --motorcycle: #137e63;
+  --car: #863709;
+  --truck: #909108;
+  --bus: #cf48ab;
 
   /* map: one grey ramp, light = few, dark = many, so the one highlight stands out */
   --map-1: #ebe7e0;

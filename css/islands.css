@@ -1,1 +1,39 @@
 /* owner: henray404 · issue M3 */
+.islands-grid { display: grid; gap: 32px 48px; }
+.islands-grid > div { min-width: 0; }
+@media (min-width: 900px) { .islands-grid { grid-template-columns: 3fr 2fr; } }
+
+.islands-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.islands-table caption { margin-bottom: 12px; text-align: left; color: var(--text-muted); }
+.islands-table th { padding: 4px 8px 4px 12px; font-weight: 400; text-align: left; }
+.islands-table td { padding: 4px 8px; text-align: right; white-space: nowrap; }
+.islands-table thead th { color: var(--text-muted); vertical-align: bottom; }
+.islands-table thead th:not(:first-child) { text-align: right; }
+
+/* share of each type: the numbers sit on their own bar, each with its colour key */
+.islands-table .swatch { margin-right: 6px; }
+.islands-table [colspan] { padding: 0 8px 12px 12px; }
+.share-bar { display: flex; gap: 2px; height: 18px; }
+.share-bar span { flex-basis: 0; min-width: 1px; }
+
+/* buses: no gap between rows, so the average reads as one line */
+.bus-table .bus-cell { width: 60%; padding-block: 0; }
+.bus-plot { position: relative; height: 36px; padding-block: 9px; }
+.bus-bar { display: block; height: 18px; background: var(--bus); }
+.bus-mean { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--text); }
+
+/* the island group chosen in the filter: rule, bold name and tint. Nothing fades,
+   because the paler colours would drop below 3:1. Blue stays for the selected province. */
+.islands-table .is-chosen { background: var(--canvas); box-shadow: inset 5px 0 0 var(--text); }
+.islands-table .is-chosen th { font-weight: 700; }
+
+.islands-note { margin-top: 12px; font-size: 0.875rem; color: var(--text-muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 600px) {
+  .islands-table { font-size: 0.75rem; }
+  .islands-table th, .islands-table td { padding-inline: 2px; }
+  .islands-table th:first-child, .islands-table [colspan] { padding-left: 10px; }
+  .islands-table .swatch { width: 8px; height: 8px; margin-right: 3px; }
+  .bus-table .bus-cell { width: 50%; }
+}
