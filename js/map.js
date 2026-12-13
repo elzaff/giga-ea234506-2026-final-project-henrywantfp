@@ -102,7 +102,7 @@
     svg.addEventListener("focusin", drawFocusOutline);
     svg.addEventListener("focusout", event => {
       if (event.relatedTarget && svg.contains(event.relatedTarget)) return;
-      focusOutline.setAttribute("d", "");
+      setOutline(focusOutline, null);
     });
 
     const legend = document.createElement("ol");

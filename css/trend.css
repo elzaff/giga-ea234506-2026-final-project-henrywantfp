@@ -11,6 +11,7 @@
 .trend-chart svg { display: block; width: 100%; height: auto; margin-top: 105px; overflow: visible; }
 .trend-gridline { stroke: var(--hairline); stroke-width: 1; }
 .trend-tick, .trend-year { fill: var(--text-muted); font: 12px var(--font); }
+.trend-type-label { fill: var(--text); font: 12px var(--font); }
 .trend-year-target { cursor: pointer; transition: opacity 140ms ease; }
 .trend-year-target.is-muted { opacity: .22; }
 .trend-bar-hit { fill: transparent; stroke: none; }
