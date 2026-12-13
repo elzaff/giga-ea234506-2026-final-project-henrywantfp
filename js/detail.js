@@ -25,6 +25,7 @@
   };
 
   const count = n => n.toLocaleString("en-US");
+  const NATIONAL_BUS_RATE = (FP.national.bus / FP.national.total * 1000).toFixed(2);
 
   // Rank among all 38 provinces, not only the ones the filter shows. Same order as FP.view().
   function rank(p, sort, list = FP.provinces) {
@@ -70,11 +71,8 @@
   function empty() {
     const wrap = document.createElement("div");
     wrap.className = "detail-empty";
-    wrap.innerHTML = `<p>Select a province on the map, in the ranking or in the data table to see its exact values here.</p>`;
-    const nat = document.createElement("p");
-    nat.className = "detail-note";
-    nat.textContent = `Indonesia as a whole: ${count(FP.national.total)} vehicles, ${(FP.national.bus / FP.national.total * 1000).toFixed(2)} buses per 1,000 vehicles. 2025 figures are provisional (BPS).`;
-    wrap.append(nat);
+    wrap.innerHTML = `<p>Select a province on the map, in the ranking or in the data table.</p><p class="detail-note"></p>`;
+    wrap.querySelector(".detail-note").textContent = `Indonesia: ${count(FP.national.total)} vehicles, ${NATIONAL_BUS_RATE} buses per 1,000.`;
     return wrap;
   }
 
@@ -94,7 +92,7 @@
     facts.className = "detail-facts";
     addFact(facts, "Total vehicles", count(p.total), `rank ${rank(p, "total")} of 38`);
     addFact(facts, "Buses per 1,000 vehicles", FP.format(p, "bus_per_1000"),
-      `rank ${rank(p, "bus_per_1000")} of 38 · Indonesia ${(FP.national.bus / FP.national.total * 1000).toFixed(2)}`);
+      `rank ${rank(p, "bus_per_1000")} of 38 · Indonesia ${NATIONAL_BUS_RATE}`);
 
     const types = document.createElement("table");
     types.className = "detail-types";
@@ -117,11 +115,11 @@
 
     wrap.append(head, facts, types);
 
-    const notes = [NOTES[p.provinsi], "2025 figures are provisional (BPS)."].filter(Boolean);
-    for (const n of notes) {
+    // "Provisional" is stated once, in the page header and the table caption, not again here.
+    if (NOTES[p.provinsi]) {
       const note = document.createElement("p");
       note.className = "detail-note";
-      note.textContent = n;
+      note.textContent = NOTES[p.provinsi];
       wrap.append(note);
     }
     return wrap;
