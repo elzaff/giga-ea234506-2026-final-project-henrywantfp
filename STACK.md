@@ -14,7 +14,7 @@
 | Styles | Plain CSS, colour tokens in `css/tokens.css`, one file per view |
 | Fonts | System fonts only (`Inter` if installed, otherwise `system-ui`) |
 | Check | `tests/state.test.js`, run with Node.js, no packages |
-| Hosting | GitHub Pages from `main`, root folder |
+| Hosting | GitHub Pages from `main`, root folder: <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/> |
 
 No library, no package manager, no build step, no CDN.
 
@@ -73,4 +73,5 @@ node tests/state.test.js
 | 2026-12-13 | Fresh clone of `main` (`7b7dba2`), opened through `file://` in headless Chrome with all network traffic blocked | All views drew; no "Not built yet" placeholder; summary read "Showing all 38 provinces, sorted by total vehicles. Highest: Jawa Barat, 28,057,560." |
 | 2026-12-13 | `node tests/state.test.js` | `state.test.js: ok` |
 | | Fresh clone by a member other than the owner, following only the README | To do |
-| | Live URL opened on another device in incognito mode | To do, after GitHub Pages is turned on |
+| 2026-12-13 | Live URL https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/ in Chrome | Page and all scripts load (HTTP 200), no console errors, 38 ranking rows, map drawn, Kalimantan Barat shows 1,940 buses |
+| | Live URL opened on another device in incognito mode | To do |
