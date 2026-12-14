@@ -4,15 +4,16 @@
 body {
   margin: 0 auto;
   max-width: 1200px;
-  padding: 32px 16px;
+  padding: 24px 16px;
   background: var(--canvas);
   color: var(--text);
   font: 400 1rem/1.5 var(--font);
 }
 
-h1 { margin: 0; font-size: 2rem; font-weight: 300; line-height: 1.25; letter-spacing: -0.02em; }
-h2 { margin: 0 0 16px; font-size: 1.5rem; font-weight: 300; line-height: 1.4; }
-h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 400; }
+/* Bold headings carry the hierarchy on a projector; 300-weight text washed out (#29). */
+h1 { margin: 0; font-size: 2.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+h2 { margin: 0 0 16px; font-size: 1.375rem; font-weight: 700; line-height: 1.3; }
+h3 { margin: 0 0 12px; font-size: 1rem; font-weight: 600; }
 p { margin: 0; }
 header p, footer p { margin-top: 8px; max-width: 70ch; color: var(--text-muted); }
 
@@ -21,13 +22,23 @@ header p, footer p { margin-top: 8px; max-width: 70ch; color: var(--text-muted);
 .skip { position: absolute; left: 16px; top: -100px; padding: 12px 16px; background: var(--surface); color: var(--text); }
 .skip:focus { top: 8px; }
 
-main { display: grid; gap: 48px; margin: 32px 0 48px; }
+main { display: grid; gap: 40px; margin: 24px 0 48px; }
 
 .panel { min-width: 0; padding: 24px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 4px; }
 
-/* Map, ranking and detail answer the same question, so they stay in view together. */
-.explore { display: grid; gap: 16px; min-width: 0; }
-.explore > h2 { margin: 0; }
+/* Map, ranking and detail answer the same question, so they share one surface
+   and are split only by hairlines; the context views below keep separate panels. */
+.explore {
+  display: grid; gap: 0; min-width: 0;
+  background: var(--surface); border: 1px solid var(--control-border); border-radius: 4px;
+}
+.explore > h2 { margin: 0; padding: 24px 24px 12px; }
+#controls { padding: 0 24px 20px; }
+.explore > .panel { border: 0; border-radius: 0; }
+.explore > .panel-map, .explore > .panel-ranking, .explore > .panel-detail { border-top: 1px solid var(--hairline); }
+
+/* Context views are supporting material: same white ground (colours were checked on white), no outline. */
+main > .panel { border-color: transparent; }
 
 @media (min-width: 900px) {
   body { padding: 32px 48px; }
@@ -40,5 +51,6 @@ main { display: grid; gap: 48px; margin: 32px 0 48px; }
   #controls { grid-area: controls; }
   .panel-map { grid-area: map; }
   .panel-ranking { grid-area: ranking; }
+  .explore > .panel-ranking { border-left: 1px solid var(--hairline); }
   .panel-detail { grid-area: detail; }
 }
