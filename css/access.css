@@ -32,13 +32,18 @@
 }
 .detail-clear:hover { border-color: var(--text); }
 
-.detail-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 16px; margin: 0 0 16px; }
-.detail-facts dt { font-size: 0.875rem; color: var(--text-muted); }
-.detail-facts dd { margin: 0; }
-.detail-value { display: block; font-size: 1.5rem; font-variant-numeric: tabular-nums; }
-.detail-extra { display: block; font-size: 0.875rem; color: var(--text-muted); }
+/* B2 (#12): the counts table leads; these two figures follow as plain lines, so the ratio is never the largest number */
+.detail-facts { display: grid; gap: 4px; margin: 16px 0 0; font-size: 0.875rem; }
+.detail-facts > div { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; }
+.detail-facts dt { color: var(--text-muted); }
+.detail-facts dt::after { content: ":"; }
+.detail-facts dd { margin: 0; display: flex; flex-wrap: wrap; gap: 0 8px; }
+.detail-value { font-weight: 700; font-variant-numeric: tabular-nums; }
+.detail-extra { color: var(--text-muted); }
+.detail-extra::before { content: "· "; }
 
 .detail-types { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.detail-types td:first-of-type { font-weight: 700; } /* the count of each type */
 .detail-types caption { text-align: left; margin-bottom: 4px; color: var(--text-muted); }
 .detail-types th, .detail-types td { padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
 .detail-types thead th { font-weight: 400; color: var(--text-muted); text-align: right; }
