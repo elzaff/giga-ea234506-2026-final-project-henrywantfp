@@ -5,7 +5,7 @@
 **Due (Final Project, 15%):** Tue 15 Dec 2026, 23:59 WIB. The last commit before the freeze counts.
 **Demo and defence:** Wed 16 Dec 2026, from 09:40 WIB. Our proposed slot is 10:16.
 
-> **Status, 13 Dec 2026:** planning is done and the work is split into [14 issues](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues). The shared state, sort and island group controls, province ranking, map, detail panel, data table and national trend are implemented in this checkout. User testing and the live URL are still pending.
+> **Status, 14 Dec 2026:** all views are built and live at <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/>. Round 1 (5 participants) is done, the design change from it is merged ([#26](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/pull/26)), and round 2 is in progress. Work is tracked in [issues](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues).
 
 ## Team
 
@@ -145,14 +145,14 @@ Optional: serve it locally with `python3 -m http.server 8000` and open <http://l
 
 **Data sources:** BPS, _Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit)_, 2015 to 2025 (§2). Province boundaries: [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026) (§11).
 
-**Planned structure:**
+**Structure:**
 
 ```text
 index.html        the page
 js/               shared state and one file per view
 css/              colour tokens and one file per view
 data/             BPS data, province boundaries, island groups
-docs/             encoding table, interaction map, screenshots
+docs/             encoding table, interaction map, colour check, before/after screenshots
 eval/             test plan, consent script, sessions.csv, trials.csv, findings
 CONTRIBUTIONS.md  what each member did
 AI_USE.md         where we used AI
@@ -179,9 +179,10 @@ STACK.md          what we build with, and why
 | --- | --- | --- |
 | Can readers outside the class answer the five tasks without help? | Test round 1 | Sun 13 Dec 2026 |
 | Does our design change help? | Compare the same tasks in round 2 | Mon 14 Dec 2026 |
-| Is the table and text path usable with a real screen reader? | Try it with NVDA | Sun 13 Dec 2026 |
+| Is the table and text path usable with a real screen reader? | **Answered, 13 Dec 2026:** all 7 steps passed with VoiceOver (macOS 26.6.2, Safari 26.6.2), see [#4](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/4). NVDA on Windows was not tested. | Done |
 | Why is Jambi's bus count so high? | We cannot tell from this dataset, so we show the number with a note | Open |
-| Under what terms may we reuse the province boundaries? | Check the licence of the source repository | Before the freeze |
+| Under what terms may we reuse the province boundaries? | **Answered, 14 Dec 2026:** both source repositories are under the MIT License (§11) | Done |
+| Under what terms may we reuse the BPS tables? | Read the terms of use on the BPS website | Before the freeze |
 
 ## 10 · AI disclosure
 
@@ -197,7 +198,7 @@ Later use will be recorded in `AI_USE.md` with the tool, model, date and purpose
 | Asset | Source | By whom | Licence or terms | What we changed |
 | --- | --- | --- | --- | --- |
 | Vehicle data, 2015 to 2025 | BPS, linked in §2 | BPS | TODO: check the BPS terms of use | 2025 table converted from CSV to JSON and JavaScript for Assignment 2; national total kept separate from the provinces |
-| Province boundaries | [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026), a fork of [ardian28/GeoJson-Indonesia-38-Provinsi](https://github.com/ardian28/GeoJson-Indonesia-38-Provinsi) | The repository authors | TODO: check the licence | Simplified to about 12 km and projected to a flat plane for Assignment 2 |
+| Province boundaries | [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026), a fork of [ardian28/GeoJson-Indonesia-38-Provinsi](https://github.com/ardian28/GeoJson-Indonesia-38-Provinsi) | Ardian Saputra Hasibuan (copyright holder in both repositories' `LICENSE`) | MIT License, Copyright (c) 2024 Ardian Saputra Hasibuan; reuse allowed with this notice kept | Simplified to about 12 km and projected to a flat plane for Assignment 2 |
 | Dashboard layout | Our own Assignment 2 dashboard, [Figma](https://www.figma.com/design/TonSUGqCtwVQcSMurLVtNF/VISIN) | HenrywantFP | Our own work | Starting point for the interactive version |
 
 ## Sign-off
@@ -207,5 +208,5 @@ Later use will be recorded in `AI_USE.md` with the tool, model, date and purpose
 - [ ] Fazle Mawla Wahyuhanda · I have read this plan and agree to it · ___
 - [ ] Rafli Djanuar Anangsyah · I have read this plan and agree to it · ___
 - [ ] Mochammad Henry Alifian · I have read this plan and agree to it · ___
-- [ ] Syahri Banun · I have read this plan and agree to it · ___
+- [x] Syahri Banun · I have read this plan and agree to it · 2026-12-14
 - [ ] Jeremy Mattathias Mboe · I have read this plan and agree to it · ___
