@@ -113,7 +113,9 @@
       tbody.append(tr);
     }
 
-    wrap.append(head, facts, types);
+    // B2 (#12): in round 1 all five participants read the large ratio before the bus count,
+    // so the counts come first and the two summary figures follow in ordinary type.
+    wrap.append(head, types, facts);
 
     // "Provisional" is stated once, in the page header and the table caption, not again here.
     if (NOTES[p.provinsi]) {
