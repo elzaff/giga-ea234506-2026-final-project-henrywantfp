@@ -29,18 +29,18 @@ S03,T2,2,1,9,0,7,"Langsung ganti Sort provinces by ke ""Truck share"", baca Papu
 S03,T3,3,0.5,18,1,5,"Lupa ganti urutan dan langsung sebut ""Jawa Barat"" dari tampilan awal Total vehicles (Jawa Barat di atas Jawa Timur). Baru sadar soal persentase, ganti Sort provinces by ke ""Passenger car share"", baca Jawa Timur (20.93%) di urutan 1 dan Jawa Barat (10.62%) di urutan 12."
 S03,T4,4,1,20,0,5,"Pakai keyboard saja; dari Reset pencet Shift+Tab ke Island group to show lalu ketik huruf ""s"" ke Sumatera, Shift+Tab ke Sort provinces by pakai Spasi + panah bawah + Enter ke ""Buses per 1,000 vehicles"", langsung baca Jambi (11.25) di baris teratas ranking."
 S03,T5,5,1,9,0,7,"Langsung pilih ""Motorcycle share"" di Sort provinces by, sempat melirik batang Nusa Tenggara Barat (90.49%) dan Kalimantan Barat (90.28%) yang hampir sama panjang lalu baca angka 90.49% di urutan 1."
-S07,T1,1,1,12,0,6,"Langsung klik Kalimantan Barat di peta (""bisa langsung klik di map aja"") dan membaca Buses 1,940 di tabel detail; tidak berhenti di angka Buses per 1,000 vehicles."
-S07,T2,2,1,10,0,6,Menjawab Papua Pegunungan. Komentar: tidak ada informasi bahwa pilihan ukurannya ada di Sort provinces by.
-S07,T3,3,1,14,0,5,Menjawab Jawa Timur. Komentar: harus mencari dulu di mana Jawa Barat dan tidak tahu ada filter pulau.
-S07,T4,4,1,33,0,4,"Keyboard saja, trackpad tidak disentuh sama sekali. Menjawab Jambi. Komentar: harus pakai Space, bukan Enter, untuk memilih dengan keyboard."
-S07,T5,5,1,10,0,7,Menjawab Nusa Tenggara Barat. Komentar: mudah karena sudah ada ranking provinsi.
-S06,T1,1,1,14,0,5,Jawaban benar. Peserta menyebut warna peta antar provinsi mirip sehingga agak susah mencari Kalimantan Barat.
-S06,T2,2,1,9,0,6,Jawaban benar. Peserta menyebut sudah melihat halaman lebih lama dan terbantu filter.
-S06,T3,3,1,11,0,7,Jawaban benar. Peserta terbantu filter pulau dan peringkat yang langsung terlihat.
-S06,T4,4,0.5,35,0,3,"Jawaban benar. Saat tugas dimulai halaman masih tergulir ke bawah, jadi peserta menggulir naik pakai trackpad dulu sebelum memakai keyboard; skor 0.5 karena trackpad dipakai. Peserta menyebut tidak terbiasa mencari pakai keyboard saja."
-S06,T5,5,1,10,0,7,Jawaban benar. Peserta langsung memakai filter dan membaca hasilnya.
-S10,T1,1,1,22,1,5,"Perlu menggulir jauh ke bawah untuk menemukan informasi."
-S10,T2,2,1,18,1,6,"Awalnya tidak tahu data bisa difilter."
-S10,T3,3,1,14,1,7,"Terbantu filter dan informasi yang sudah terlihat di ranking."
-S10,T4,4,1,35,0,3,"Kesulitan karena tidak menggunakan mouse."
-S10,T5,5,1,12,1,7,"Terbantu fitur pengurutan yang sudah tersedia."
+S07,T1,1,1,12,0,6,"Langsung klik Kalimantan Barat di peta (""bisa langsung klik di map aja"") lalu baca Buses 1,940 di tabel detail. Tidak berhenti di angka Buses per 1,000 vehicles."
+S07,T2,2,1,10,0,6,Menjawab Papua Pegunungan. Peserta bilang tidak ada petunjuk bahwa ukuran bisa dipilih lewat Sort provinces by.
+S07,T3,3,1,14,0,5,Sempat mencari posisi Jawa Barat dan belum tahu ada filter pulau. Peserta menjawab Jawa Timur.
+S07,T4,4,1,33,0,4,"Pakai keyboard saja sampai menjawab Jambi. Peserta tidak menyentuh trackpad dan bilang perlu menekan Space, bukan Enter, untuk memilih."
+S07,T5,5,1,10,0,7,Menjawab Nusa Tenggara Barat. Peserta bilang tugasnya mudah karena ranking provinsi sudah tersedia.
+S06,T1,1,1,14,0,5,Agak susah mencari Kalimantan Barat karena warna antarprovinsi di peta terlihat mirip. Peserta tetap menjawab benar.
+S06,T2,2,1,9,0,6,Peserta bilang sudah melihat halaman lebih lama dan filter membantunya menemukan jawaban yang benar.
+S06,T3,3,1,11,0,7,Filter pulau membantu peserta membandingkan provinsi. Peringkatnya langsung terlihat dan jawabannya benar.
+S06,T4,4,0.5,35,0,3,"Halaman masih tergulir ke bawah saat tugas dimulai. Peserta scroll naik pakai trackpad dulu, lalu lanjut pakai keyboard dan menjawab benar. Skor 0.5 karena sempat memakai trackpad. Peserta bilang belum terbiasa mencari dengan keyboard saja."
+S06,T5,5,1,10,0,7,Langsung pakai filter lalu membaca hasilnya. Jawabannya benar.
+S10,T1,1,1,22,1,5,Peserta perlu scroll cukup jauh ke bawah sebelum menemukan angka yang dicari.
+S10,T2,2,1,18,1,6,Awalnya peserta belum tahu bahwa data bisa difilter.
+S10,T3,3,1,14,1,7,Peserta terbantu oleh filter dan informasi yang sudah terlihat di ranking.
+S10,T4,4,1,35,0,3,Peserta kesulitan mencari jawaban tanpa mouse.
+S10,T5,5,1,12,1,7,Peserta terbantu oleh pilihan urutan yang tersedia.
