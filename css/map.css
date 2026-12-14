@@ -1,6 +1,14 @@
 /* owner: Sjankaczar · issue M2 */
 .map-caption, .trend-note { color: var(--text-muted); font-size: .875rem; }
 .map-caption { margin: 0 0 12px; }
+/* Visible name of the province the keyboard focus ring belongs to, then one live region
+   for a blocked activation. Both collapse when empty, so nothing shifts between focus moves. */
+.map-focus-note, .map-status { margin: 8px 0 0; font-size: .875rem; }
+.map-focus-note { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.map-status { padding-left: 10px; color: var(--text); box-shadow: inset 3px 0 0 var(--highlight); }
+.map-focus-note:empty { display: none; }
+/* The live region stays rendered when empty, so its first message is still announced. */
+.map-status:empty { margin-top: 0; box-shadow: none; }
 .province-map { display: block; width: 100%; max-height: 480px; }
 .province-shape {
   fill: var(--map-3);
