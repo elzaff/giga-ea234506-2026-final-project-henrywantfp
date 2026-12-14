@@ -40,8 +40,49 @@
   root.replaceChildren(summary, body);
   root.tabIndex = -1; // lets focus land here after "Clear selection" removes its own button
 
+  // S2 (#9): on a phone the panel sits below all 38 ranking rows, so after a selection the details
+  // are far away. While a province is selected and its details are off screen, a button at the
+  // bottom of the window jumps to them. It never moves the page by itself.
+  const jump = document.createElement("button");
+  jump.type = "button";
+  jump.className = "detail-jump";
+  jump.dataset.action = "jump";
+  jump.hidden = true;
+  root.append(jump);
+
+  function placeJump() {
+    const name = FP.state.selected;
+    // Review on #33: measure the counts table, not the whole panel. The button stays until every
+    // count (Buses last) sits clear of the button's own strip at the bottom of the window.
+    const counts = body.querySelector(".detail-types") || body;
+    const box = counts.getBoundingClientRect();
+    const strip = 76; // 16px gap + 44px button + 16px air
+    const below = box.bottom > window.innerHeight - strip;
+    const above = box.top < 0;
+    const show = Boolean(name) && (below || above);
+    jump.hidden = !show;
+    document.body.classList.toggle("has-detail-jump", show);
+    if (show) {
+      jump.textContent = `Show details of ${name} ${below ? "↓" : "↑"}`;
+      jump.setAttribute("aria-label", `Show details of ${name}`);
+    }
+  }
+  let queued = false;
+  const queueJump = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; placeJump(); });
+  };
+  window.addEventListener("scroll", queueJump, { passive: true });
+  window.addEventListener("resize", queueJump);
+
   root.addEventListener("click", event => {
     if (event.target.closest("button[data-action='clear']")) FP.set({ selected: null });
+    if (event.target.closest("button[data-action='jump']")) {
+      // Jump at once to the panel heading: a long smooth scroll past 38 rows is slow and moves a lot.
+      (root.closest(".panel") || root).scrollIntoView({ block: "start" });
+      root.focus({ preventScroll: true });
+    }
   });
 
   FP.subscribe(state => {
@@ -53,6 +94,7 @@
     body.replaceChildren(p ? detail(p, state) : empty());
     // The clear button is gone after it is used; keep the keyboard user inside this panel.
     if (hadFocus && !body.contains(document.activeElement)) root.focus();
+    queueJump();
   });
 
   function overview(state) {
