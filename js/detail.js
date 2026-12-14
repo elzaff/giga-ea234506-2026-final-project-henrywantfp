@@ -52,10 +52,13 @@
 
   function placeJump() {
     const name = FP.state.selected;
-    const box = body.getBoundingClientRect();
-    const margin = 80;
-    const below = box.top > window.innerHeight - margin;
-    const above = box.bottom < margin;
+    // Review on #33: measure the counts table, not the whole panel. The button stays until every
+    // count (Buses last) sits clear of the button's own strip at the bottom of the window.
+    const counts = body.querySelector(".detail-types") || body;
+    const box = counts.getBoundingClientRect();
+    const strip = 76; // 16px gap + 44px button + 16px air
+    const below = box.bottom > window.innerHeight - strip;
+    const above = box.top < 0;
     const show = Boolean(name) && (below || above);
     jump.hidden = !show;
     document.body.classList.toggle("has-detail-jump", show);
