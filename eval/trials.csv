@@ -39,6 +39,11 @@ S06,T2,2,1,9,0,6,Peserta bilang sudah melihat halaman lebih lama dan filter memb
 S06,T3,3,1,11,0,7,Filter pulau membantu peserta membandingkan provinsi. Peringkatnya langsung terlihat dan jawabannya benar.
 S06,T4,4,0.5,35,0,3,"Halaman masih tergulir ke bawah saat tugas dimulai. Peserta scroll naik pakai trackpad dulu, lalu lanjut pakai keyboard dan menjawab benar. Skor 0.5 karena sempat memakai trackpad. Peserta bilang belum terbiasa mencari dengan keyboard saja."
 S06,T5,5,1,10,0,7,Langsung pakai filter lalu membaca hasilnya. Jawabannya benar.
+S08,T1,1,1,,,7,Peserta merasa tugasnya mudah karena sudah terbiasa memakai perangkatnya.
+S08,T2,2,1,,,7,Peserta sudah terbiasa dan langsung memakai menu urut.
+S08,T3,3,0,,,5,Peserta bilang belum paham maksud pertanyaannya.
+S08,T4,4,0,,,1,"Peserta kesulitan karena belum terbiasa mencari dengan keyboard saja, tanpa trackpad."
+S08,T5,5,1,,,7,Peserta merasa tugasnya mudah karena sudah terbiasa.
 S10,T1,1,1,22,1,5,Peserta perlu scroll cukup jauh ke bawah sebelum menemukan angka yang dicari.
 S10,T2,2,1,18,1,6,Awalnya peserta belum tahu bahwa data bisa difilter.
 S10,T3,3,1,14,1,7,Peserta terbantu oleh filter dan informasi yang sudah terlihat di ranking.

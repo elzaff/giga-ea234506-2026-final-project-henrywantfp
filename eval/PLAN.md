@@ -93,11 +93,11 @@ The column names follow the two data files of Assignment 3, so the group already
 | `attempt_order` | `1` for the first task of the session, `2` for the second, and so on |
 | `success` | `1`, `0.5` or `0`, by the scoring table above |
 | `time_s` | whole seconds, `90` when stopped |
-| `errors` | count, as defined above. Write `0` when there were none; do not leave it empty |
+| `errors` | count, as defined above. Write `0` only when no errors were observed. Leave blank if the count is unavailable |
 | `seq` | 1 to 7 |
 | `observation` | what happened on the screen, in the facilitator's words, with no personal details |
 
-A main session is complete when it has five rows in `trials.csv` and no empty `success`, `time_s`, `errors` or `seq`. If a text contains a comma, put the whole text between double quotes.
+A main session is complete when it has five rows in `trials.csv` and no empty `success`, `time_s`, `errors` or `seq`. Report only complete main sessions in the round results. If a text contains a comma, put the whole text between double quotes.
 
 **Never recorded:** name, NRP, phone number, e-mail, face, voice, screen recording with the participant's face or voice. Notes never describe a person, only what happened on the screen.
 
@@ -121,3 +121,4 @@ Add rows only after a real session. Pull before adding, push right after.
 | 2026-12-13 | P01 | Pilot session (8 min, remote, build `bd16181`): 5/5 correct (10–29 s, 2 errors in T1 and T4, SEQ 4–7). Consent script, task wording and 90 s limit were clear with no hints; English labels ("share", "Passenger car") needed a brief pause, and T4 keyboard focus visited faded map provinces and reset the Sumatera filter when Enter was pressed on Bali. | Protocol and tasks kept unchanged for round 1; `P01` recorded with `phase=pilot` and excluded from participant counts. |
 | 2026-12-13 | S02, S03 | After round 1: S02 said "Maluku" in T5 and S03 said "0,55" in T1. Asked "Itu jawaban Anda?", neither confirmed it, and both went on to the correct answer. `errors` had been entered as 1. | Not a final answer, so `success` stays 1 and `errors` is corrected from 1 to 0 in both rows. Round 2 follows the same reading. The scoring rules did not change. |
 | 2026-12-14 | S07 | Round 2, in person, facilitator ilena031 with henray404 and proprophet2503 present, laptop-mac, Safari, trackpad, build `96b8561`, 13:53 to 13:58 WIB. First logged as not counted because the facilitator's notes had no per-task times. The same day the facilitator confirmed that the times were kept with a stopwatch during the session: T1 12 s, T2 10 s, T3 14 s, T4 33 s, T5 10 s; no errors; all five correct; SEQ 6, 6, 5, 4, 7. The facilitator confirmed that the participant did not take part in round 1. | Counted as a round 2 main session and added to `sessions.csv` and `trials.csv` with these stopwatch times. |
+| 2026-12-14 | S08 | Round 2, in person, facilitator `proprophet2503`, Windows laptop, Edge, trackpad, build `96b8561`, 13:59 to 14:05 WIB. Adult participant, not in this class, new to round 2, with verbal consent confirmed. | The CSVs record the session, scores, SEQ and observations. Stopwatch times and error counts are still missing, so S08 does not count in the round results yet. |
