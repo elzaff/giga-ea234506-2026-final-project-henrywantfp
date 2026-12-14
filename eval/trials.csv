@@ -29,3 +29,8 @@ S03,T2,2,1,9,0,7,"Langsung ganti Sort provinces by ke ""Truck share"", baca Papu
 S03,T3,3,0.5,18,1,5,"Lupa ganti urutan dan langsung sebut ""Jawa Barat"" dari tampilan awal Total vehicles (Jawa Barat di atas Jawa Timur). Baru sadar soal persentase, ganti Sort provinces by ke ""Passenger car share"", baca Jawa Timur (20.93%) di urutan 1 dan Jawa Barat (10.62%) di urutan 12."
 S03,T4,4,1,20,0,5,"Pakai keyboard saja; dari Reset pencet Shift+Tab ke Island group to show lalu ketik huruf ""s"" ke Sumatera, Shift+Tab ke Sort provinces by pakai Spasi + panah bawah + Enter ke ""Buses per 1,000 vehicles"", langsung baca Jambi (11.25) di baris teratas ranking."
 S03,T5,5,1,9,0,7,"Langsung pilih ""Motorcycle share"" di Sort provinces by, sempat melirik batang Nusa Tenggara Barat (90.49%) dan Kalimantan Barat (90.28%) yang hampir sama panjang lalu baca angka 90.49% di urutan 1."
+S07,T1,1,1,12,0,6,"Langsung klik Kalimantan Barat di peta (""bisa langsung klik di map aja"") dan membaca Buses 1,940 di tabel detail; tidak berhenti di angka Buses per 1,000 vehicles."
+S07,T2,2,1,10,0,6,Menjawab Papua Pegunungan. Komentar: tidak ada informasi bahwa pilihan ukurannya ada di Sort provinces by.
+S07,T3,3,1,14,0,5,Menjawab Jawa Timur. Komentar: harus mencari dulu di mana Jawa Barat dan tidak tahu ada filter pulau.
+S07,T4,4,1,33,0,4,"Keyboard saja, trackpad tidak disentuh sama sekali. Menjawab Jambi. Komentar: harus pakai Space, bukan Enter, untuk memilih dengan keyboard."
+S07,T5,5,1,10,0,7,Menjawab Nusa Tenggara Barat. Komentar: mudah karena sudah ada ranking provinsi.
