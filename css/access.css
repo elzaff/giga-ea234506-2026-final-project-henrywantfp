@@ -87,3 +87,27 @@
 /* same three marks as the ranking: rule on the left, bold name, accent */
 .data-table tr.is-selected { box-shadow: inset 5px 0 0 var(--highlight); }
 .data-table tr.is-selected th button { font-weight: 700; color: var(--highlight); text-decoration-color: var(--highlight); }
+
+/* ── S2 (#9): jump to the details when they are off screen ── */
+.detail-jump {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  z-index: 10;
+  transform: translateX(-50%);
+  width: min(calc(100% - 32px), 28rem);
+  min-height: 44px;
+  padding: 10px 16px;
+  background: var(--highlight);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.detail-jump[hidden] { display: none; }
+.detail-jump:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+/* room under the last rows, so the button never covers content for good */
+body.has-detail-jump { padding-bottom: 88px; }
