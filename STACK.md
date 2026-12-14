@@ -13,7 +13,7 @@
 | Data | BPS figures and province boundaries as JavaScript files in `data/` (`window.KENDARAAN_2025`, `HISTORY`, `PROVINCE_GEO`, `ISLAND_GROUPS`) |
 | Styles | Plain CSS, colour tokens in `css/tokens.css`, one file per view |
 | Fonts | System fonts only (`Inter` if installed, otherwise `system-ui`) |
-| Check | `tests/state.test.js`, run with Node.js, no packages |
+| Check | `tests/state.test.js` and `tests/ranking.test.js`, run with Node.js, no packages |
 | Hosting | GitHub Pages from `main`, root folder: <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/> |
 
 No library, no package manager, no build step, no CDN.
@@ -55,6 +55,7 @@ Optional check of the data and the shared state (needs Node.js 18 or newer):
 
 ```bash
 node tests/state.test.js
+node tests/ranking.test.js
 ```
 
 ## Rejected alternatives
@@ -75,3 +76,4 @@ node tests/state.test.js
 | | Fresh clone by a member other than the owner, following only the README | To do |
 | 2026-12-13 | Live URL https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/ in Chrome | Page and all scripts load (HTTP 200), no console errors, 38 ranking rows, map drawn, Kalimantan Barat shows 1,940 buses |
 | 2026-12-13 | Live URL opened on a phone in an incognito window, by ilena031 | The page opened and worked |
+| 2026-12-14 | Ranking check for [#30](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/30) on `1443451`: fresh clone, `file://`, headless Chrome, network blocked. This is a smoke check, not a participant session | T2 Papua Pegunungan 13.50%; T3 Jawa Timur 20.93%, Jawa Barat 10.62%; T4 Jambi 11.25; T5 Nusa Tenggara Barat 90.49%. The line above the bars followed every sort, filter and reset; the map title and legend did not change; no console errors |
