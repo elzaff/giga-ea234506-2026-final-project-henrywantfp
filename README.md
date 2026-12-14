@@ -98,18 +98,18 @@ These are proposed tasks. The final wording is fixed in [D5](https://github.com/
 
 ## 5 · Encoding
 
-> "It looks better" is not a reason. Each choice needs perceptual evidence and a chapter of Ware, _Information Visualization: Perception for Design_, 4th edition.
+[`docs/ENCODING.md`](docs/ENCODING.md) links each choice to a perceptual reason and separates references from dashboard measurements and study findings. It cites Ware's _Information Visualization: Perception for Design_ (2nd ed.) and _Visual Thinking for Design_.
 
 | View | Encoding | Why |
 | --- | --- | --- |
-| Ranking | Position and bar length, starting at zero, sorted | The most accurate channels for comparing values |
-| Map | One hue from light to dark, 5 fixed classes: 0–500,000; 500,001–1,000,000; 1,000,001–3,000,000; 3,000,001–5,000,000; and over 5,000,000 | Total is ordered data. Fixed ranges make the same vehicle counts comparable across provinces. The map shows where; the ranking shows how much |
+| Ranking | Position and bar length, starting at zero, sorted | Readers compare bar ends on a common scale and find the largest value at the top |
+| Map | Grey ramp from light to dark, 5 fixed classes: 0–500,000; 500,001–1,000,000; 1,000,001–3,000,000; 3,000,001–5,000,000; and over 5,000,000 | Lightness shows the order of the classes. The map shows where; the data table gives exact counts |
 | National trend | Stacked annual bars by vehicle type with a connected national-total line; select a year for its vehicle counts | The stacked bars compare the national fleet composition over time, while the line shows the total trend. This is a national trend, not province-level growth. |
-| Vehicle types | Different hues with a colour-swatch legend and direct labels on the 2025 chart | Types are categories, so one light-to-dark ramp would suggest an order that does not exist |
+| Vehicle types | Different hues with a legend and direct labels where they fit on the 2025 stack | Types are categories, so one light-to-dark ramp would suggest an order that does not exist |
 | Buses per 1,000 | Its own chart | Buses are about 0.2% of the fleet and disappear inside a stacked bar |
 | Selected province | Outline and accent colour, the rest faded | It stands out at once and does not depend on colour alone |
 
-Two problems from Assignment 2 that we fix here: trucks and buses had a contrast of only 2.53:1 and 1.52:1 against white, below the 3:1 minimum for graphics. Three of the four vehicle colours were also used for map classes. The chapter references will be checked against the book and listed in `docs/ENCODING.md`.
+Two problems from Assignment 2 that we fix here: trucks and buses had a contrast of only 2.53:1 and 1.52:1 against white, below the 3:1 minimum for graphics. Three of the four vehicle colours were also used for map classes. See the [colour check](docs/COLOUR_CHECK.md) for the revised palette.
 
 ## 6 · Evaluation
 
