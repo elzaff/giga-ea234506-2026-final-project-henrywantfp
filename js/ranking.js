@@ -17,15 +17,21 @@
     const max = Math.max(...list.map(p => FP.value(p)));
     const focused = root.contains(document.activeElement) ? document.activeElement.dataset.province : null;
 
+    // First line of the ranking, so nobody reads the bars as another measure or group (T3, #30).
+    const scope = document.createElement("p");
+    scope.className = "ranking-scope";
+    const group = state.group === "all" ? "All island groups" : state.group;
+    scope.textContent = `${FP.SORTS[state.sort]} · ${group} · ${list.length} provinces`;
+
     const caption = document.createElement("p");
     caption.className = "ranking-caption";
-    caption.textContent = `${FP.SORTS[state.sort]}, ${list.length} provinces, highest first. Bars start at zero. Select a bar to see its details.`;
+    caption.textContent = "Highest first. Bars start at zero. Select a bar to see its details.";
 
     const ol = document.createElement("ol");
     ol.className = "ranking-list";
     ol.classList.toggle("has-selection", list.some(p => p.provinsi === state.selected));
     for (const p of list) ol.append(row(p, max, state));
-    root.replaceChildren(caption, ol);
+    root.replaceChildren(scope, caption, ol);
 
     // The old button is gone after the re-render, so give the keyboard user the same province back.
     if (focused) root.querySelector(`[data-province="${CSS.escape(focused)}"]`)?.focus();

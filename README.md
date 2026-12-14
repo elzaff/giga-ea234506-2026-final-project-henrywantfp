@@ -139,7 +139,7 @@ Two problems from Assignment 2 that we fix here: trucks and buses had a contrast
 
 The build uses plain HTML, SVG and JavaScript. It needs no installation, no build step and no internet connection.
 
-Optional: serve it locally with `python3 -m http.server 8000` and open <http://localhost:8000>, or check the data and shared state with `node tests/state.test.js` (Node.js 18 or newer).
+Optional: serve it locally with `python3 -m http.server 8000` and open <http://localhost:8000>, or check the data, shared state and ranking with `node tests/state.test.js` and `node tests/ranking.test.js` (Node.js 18 or newer).
 
 **Live build:** <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/> (GitHub Pages, rebuilt from `main` on every merge).
 
