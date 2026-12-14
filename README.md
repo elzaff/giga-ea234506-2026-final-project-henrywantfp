@@ -5,7 +5,9 @@
 **Due (Final Project, 15%):** Tue 15 Dec 2026, 23:59 WIB. The last commit before the freeze counts.
 **Demo and defence:** Wed 16 Dec 2026, from 09:40 WIB. Our proposed slot is 10:16.
 
-> **Status, 14 Dec 2026:** all views are built and live at <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/>. Round 1 (5 participants) is done, the design change from it is merged ([#26](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/pull/26)), and round 2 is in progress. Work is tracked in [issues](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues).
+**[Open the dashboard](https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/).** The map, ranking, province detail, island groups and data table show 2025 figures. The national chart shows 2015 to 2025.
+
+Both rounds of user testing are complete, with five participants each. Round 2 tested `96b8561` after the [counts-first change](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/pull/26). Later changes are release work, not part of the user study. See the [findings](eval/FINDINGS.md) and [release checklist](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/14).
 
 ## Team
 
@@ -17,7 +19,7 @@
 | Syahri Banun | 5054241003 | ilena031 | Build Lead: detail panel, data table and text summary, deployment, run instructions, `STACK.md` |
 | Jeremy Mattathias Mboe | 5054241012 | proprophet2503 | Evaluation Lead: province ranking, test protocol, consent script, findings |
 
-Everyone also brings one participant to each test round, checks the design change, and prepares for the defence.
+Each member brought one participant to each round. Everyone prepares to explain the whole build at the defence.
 
 ## 0 · The project in one paragraph
 
@@ -27,9 +29,9 @@ Everyone also brings one participant to each test round, checks the design chang
 
 **Why interaction.** Printing every value of 38 provinces and 4 vehicle types on one screen would bury the overview. Different planners also ask about different provinces, and we cannot predict which. Interaction keeps the overview and gives the detail only when someone asks for it.
 
-**What we build.** An interactive version of that dashboard that runs in a browser with nothing to install. Readers can select a province, sort and filter all 38 provinces, and read exact values. Everything also works with the keyboard, and the same data is available as a table and as text.
+**What we built.** Readers can select a province, sort and filter the 38 provinces, and read exact values without installing anything. The table and text summary support a keyboard and screen reader path.
 
-**How we will know it works.** We test it with at least 5 people, make one design change from what we find, and test it again with at least 3 new people. We count correct answers, time and errors for each task. We do not use "they liked it" as our main evidence.
+**What we checked.** Two groups of five adults attempted the same tasks before and after a change to the detail panel. We recorded success, time, errors and ease for each task.
 
 **What the data cannot say.** Vehicle counts do not prove congestion, road capacity, the quality of bus services, or where investment is needed most. That would need population, traffic and road condition data.
 
@@ -37,13 +39,13 @@ Everyone also brings one participant to each test round, checks the design chang
 
 > Track D starts from a limit we stated ourselves in Assignment 2.
 
-| What the fixed dashboard cannot do | What we plan to add |
+| What the fixed dashboard cannot do | How the interactive dashboard addresses it |
 | --- | --- |
 | Show exact values on demand | Detail panel and data table |
 | Isolate one vehicle type | Sort by the share of one vehicle type |
 | Filter provinces | Island group filter |
 | Re-sort provinces by bus or truck share | Sort control for all 38 provinces |
-| Highlight the same province on the map and in the bars | One shared selection across every view |
+| Highlight the same province on the map and in the bars | Shared selection across the map, ranking, detail and table |
 
 **The part we leave out:** filtering provinces by year. New provinces in Papua have their own figures only in 2025, so a year filter would compare areas with different borders. We show the national trend for 2015 to 2025 instead.
 
@@ -51,7 +53,7 @@ Everyone also brings one participant to each test round, checks the design chang
 
 > Every source is cited. The data contains no information about individual people.
 
-**Main dataset:** Badan Pusat Statistik (BPS), _Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit)_, 2015 to 2025, [BPS table](https://www.bps.go.id/id/statistics-table/3/VjJ3NGRGa3dkRk5MTlU1bVNFOTVVbmQyVURSTVFUMDkjMw==/jumlah-kendaraan-bermotor-menurut-provinsi-dan-jenis-kendaraan--unit---2023.html?year=2025). It covers 38 provinces in 2025 and four types: passenger cars, buses, trucks and motorcycles.
+**Main dataset:** Badan Pusat Statistik (BPS), [_Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit)_](https://www.bps.go.id/id/statistics-table/3/VjJ3NGRGa3dkRk5MTlU1bVNFOTVVbmQyVURSTVFUMDkjMw==/jumlah-kendaraan-bermotor-menurut-provinsi-dan-jenis-kendaraan--unit---2023.html?year=2025), accessed 15 Dec 2026. The series covers 2015 to 2025 and four types: passenger cars, buses, trucks and motorcycles. The 2025 table covers 38 provinces.
 
 **What we checked:** in every year from 2015 to 2025, the four types add up to each province's total, and the provinces add up to the national row.
 
@@ -71,7 +73,7 @@ Everyone also brings one participant to each test round, checks the design chang
 
 ## 3 · Reader tasks
 
-> Every task is a question that the display can answer directly. Correct answers and scoring rules will be in `eval/PLAN.md`, committed before the first participant.
+> The questions below are summaries. See the [test protocol](eval/PLAN.md) for the exact wording, correct answers and scoring rules.
 
 | Task | Question | View that answers it |
 | --- | --- | --- |
@@ -81,20 +83,16 @@ Everyone also brings one participant to each test round, checks the design chang
 | T4 | In Sumatera, which province has the most buses per 1,000 vehicles? | Island group filter and ranking |
 | T5 | Which province depends most on motorcycles? | Ranking |
 
-These are proposed tasks. The final wording is fixed in [D5](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/10).
-
 ## 4 · Interaction
-
-> Three to five techniques, each serving at least one task. A technique without a task is removed.
 
 | Technique | What the reader does | What changes | Tasks |
 | --- | --- | --- | --- |
 | Linked selection | Selects a province on the map, ranking or data table | The same province is highlighted across the map, ranking, detail panel and table | T3 |
 | Details on demand | Reads the panel after selecting | Exact values, shares, buses per 1,000 and rank | T1, T3 |
-| Sort | Chooses total, buses per 1,000, or the share of one type | All 38 provinces change order | T2, T4, T5 |
+| Sort | Chooses total, buses per 1,000, or the share of one type | The ranking and table reorder the current group; the map keeps its total-vehicle scale | T2, T4, T5 |
 | Filter | Chooses an island group | The map fades provinces outside the group; ranking and table show only that group | T4 |
 
-**Second path, without sight or touch:** every control works with the keyboard. A data table follows the current sort and filter, and a text summary announces each change to screen readers. The full interaction map will be in `docs/INTERACTION_MAP.md`.
+**Keyboard and screen reader path:** skip to the ranking or the data table. The table follows the sort and filter, and a text summary announces the current view. When a group is selected, Tab skips provinces outside it. See the [interaction map](docs/INTERACTION_MAP.md) for the T4 keyboard sequence.
 
 ## 5 · Encoding
 
@@ -113,21 +111,18 @@ Two problems from Assignment 2 that we fix here: trucks and buses had a contrast
 
 ## 6 · Evaluation
 
-| Round | Participants | When | Output |
+| Round | Participants | Date | Build |
 | --- | --- | --- | --- |
-| 1 | At least 5 adults | Sun 13 Dec 2026 | Findings per task, as x of n |
-| Design change | – | Mon 14 Dec 2026 | One specific change, with before and after screenshots |
-| 2 | At least 3 new adults | Mon 14 Dec 2026 | The same tasks and the same scoring rules |
+| 1 | 5 adults (S01 to S05) | Sun 13 Dec 2026 | `bd16181` |
+| 2 | 5 new adults (S06 to S10) | Mon 14 Dec 2026 | `96b8561` |
 
-- **Who:** adults aged 18 or older who are not in this class.
-- **How:** we read the consent script and the tasks word for word and give no hints. A session takes about 7 minutes.
-- **What we record:** success (1, 0.5 or 0), time, errors, and one ease question after each task.
-- **What we never record:** names, NRP, phone numbers, faces or voices. Participants are `S01`, `S02` and so on.
-- **What we report:** real sessions only, including results that did not improve.
+The pilot (P01) is separate. We used the same tasks and scoring in both rounds, recorded no identifying details, and kept the [consent script](eval/CONSENT.md), [sessions](eval/sessions.csv) and [trials](eval/trials.csv).
+
+Round 1 readers stopped at the bus ratio before they found the count in T1. We moved counts above the ratio ([before](docs/b2-before.png), [after](docs/b2-after.png)). Median T1 time went from 26 to 14 seconds; both groups scored 5/5. T4 fell from 4/5 to 2.5/5. See the [findings](eval/FINDINGS.md) for the other results and the limits of comparing two small groups. The release smoke tests in [`STACK.md`](STACK.md#checked) are not participant sessions.
 
 ## 7 · How to run
 
-> Nothing to install. Checked on a fresh clone with the network blocked on 13 Dec 2026; details, limits and rejected alternatives are in [`STACK.md`](STACK.md).
+> Nothing to install. Candidate `0e817a1` ran from a fresh clone in Chromium with HTTP(S) blocked. See the [check results](STACK.md#checked).
 
 1. Clone or download this repository (**Code → Download ZIP** works too, then unzip it).
 
@@ -141,7 +136,7 @@ The build uses plain HTML, SVG and JavaScript. It needs no installation, no buil
 
 Optional: serve it locally with `python3 -m http.server 8000` and open <http://localhost:8000>, or check the data, shared state and ranking with `node tests/state.test.js` and `node tests/ranking.test.js` (Node.js 18 or newer).
 
-**Live build:** <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/> (GitHub Pages, rebuilt from `main` on every merge).
+**Live build:** <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/> (GitHub Pages deploys from `main`).
 
 **Data sources:** BPS, _Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit)_, 2015 to 2025 (§2). Province boundaries: [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026) (§11).
 
@@ -159,30 +154,14 @@ AI_USE.md         where we used AI
 STACK.md          what we build with, and why
 ```
 
-## 8 · Plan
+## 8 · Release and submission
 
-| When | What is finished |
-| --- | --- |
-| Sat 12 Dec, 21:00 | Web scaffold and shared state |
-| Sun 13 Dec, 12:00 | Test protocol, first deployment |
-| Sun 13 Dec, 15:00 | All five modules |
-| Sun 13 Dec, 21:00 | Test round 1 |
-| Mon 14 Dec, 14:00 | Design change |
-| Mon 14 Dec, 21:00 | Test round 2, encoding table, interaction map |
-| Tue 15 Dec, 20:00 | Submission, video and final tag (official deadline 23:59) |
+The dashboard and both evaluation rounds are complete. [#14](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/14) tracks sign-off, the backup video, the release hash or tag, and the myITS submission. Our target is 20:00 WIB on 15 Dec, before the 23:59 WIB freeze.
 
-**How we work:** one branch and one pull request per module or document, and each member edits only the files they own. The file list and the shared rules are in [M1](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/1).
+## 9 · What remains unverified
 
-## 9 · What we still do not know
-
-| Unknown | How we will find out | By when |
-| --- | --- | --- |
-| Can readers outside the class answer the five tasks without help? | Test round 1 | Sun 13 Dec 2026 |
-| Does our design change help? | Compare the same tasks in round 2 | Mon 14 Dec 2026 |
-| Is the table and text path usable with a real screen reader? | **Answered, 13 Dec 2026:** all 7 steps passed with VoiceOver (macOS 26.6.2, Safari 26.6.2), see [#4](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/4). NVDA on Windows was not tested. | Done |
-| Why is Jambi's bus count so high? | We cannot tell from this dataset, so we show the number with a note | Open |
-| Under what terms may we reuse the province boundaries? | **Answered, 14 Dec 2026:** both source repositories are under the MIT License (§11) | Done |
-| Under what terms may we reuse the BPS tables? | Read the terms of use on the BPS website | Before the freeze |
+- The table and text path passed seven steps in the 13 Dec VoiceOver/Safari check ([#4](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/4)). That was an earlier build. We did not test NVDA on Windows.
+- BPS reports the high bus count for Jambi. The dataset does not explain why.
 
 ## 10 · AI disclosure
 
@@ -197,9 +176,11 @@ Later use will be recorded in `AI_USE.md` with the tool, model, date and purpose
 
 | Asset | Source | By whom | Licence or terms | What we changed |
 | --- | --- | --- | --- | --- |
-| Vehicle data, 2015 to 2025 | BPS, linked in §2 | BPS | TODO: check the BPS terms of use | 2025 table converted from CSV to JSON and JavaScript for Assignment 2; national total kept separate from the provinces |
-| Province boundaries | [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026), a fork of [ardian28/GeoJson-Indonesia-38-Provinsi](https://github.com/ardian28/GeoJson-Indonesia-38-Provinsi) | Ardian Saputra Hasibuan (copyright holder in both repositories' `LICENSE`) | MIT License, Copyright (c) 2024 Ardian Saputra Hasibuan; reuse allowed with this notice kept | Simplified to about 12 km and projected to a flat plane for Assignment 2 |
+| Vehicle data, 2015 to 2025 | BPS table, linked in §2 | Badan Pusat Statistik | [BPS Terms of Use](https://www.bps.go.id/id/term-of-use), §13: reuse with attribution and no implied endorsement | 2025 figures and national history packaged as JavaScript; the national total is kept separate from province rows |
+| Province boundaries | [mashadinoor/Indonesia-Geojson-2026](https://github.com/mashadinoor/Indonesia-Geojson-2026), a fork of [ardian28/GeoJson-Indonesia-38-Provinsi](https://github.com/ardian28/GeoJson-Indonesia-38-Provinsi) | Ardian Saputra Hasibuan | [MIT License and copyright notice](data/LICENSE-boundaries.txt) | Simplified to about 12 km, projected to a flat plane, and adjusted so neighbouring borders meet |
+| Plus Jakarta Sans | [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans) | The Plus Jakarta Sans Project Authors | SIL Open Font License 1.1, included in [`css/atlas-font.css`](css/atlas-font.css) | Embedded the Latin variable WOFF2 from Google Fonts for offline use |
 | Dashboard layout | Our own Assignment 2 dashboard, [Figma](https://www.figma.com/design/TonSUGqCtwVQcSMurLVtNF/VISIN) | HenrywantFP | Our own work | Starting point for the interactive version |
+| Jakarta traffic photo (`css/jakarta-traffic*.webp`) | [Busy Urban Street with Traffic in Jakarta](https://www.pexels.com/photo/busy-urban-street-with-traffic-in-jakarta-29366002/) | Defrino Maasy | [Pexels License](https://www.pexels.com/license/); attribution is not required | Cropped for the header, saved locally as 1× and 2× WebP, and faded into the background |
 
 ## Sign-off
 
