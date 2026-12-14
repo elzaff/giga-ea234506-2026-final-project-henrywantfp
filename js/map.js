@@ -24,17 +24,29 @@
     .map(ring => ring.map(([x, y], i) => `${i ? "L" : "M"}${x},${-y}`).join(" ") + " Z")
     .join(" ");
 
+  // The focus line and the status line are rebuilt with the map on every render.
+  let focusNote = null;
+  let statusNote = null;
+
   function toggleSelection(name) {
     FP.set({ selected: FP.state.selected === name ? null : name });
   }
 
   root.addEventListener("click", event => {
     const target = event.target.closest("[data-province]");
-    if (target) toggleSelection(target.dataset.province);
+    if (!target) return;
+    // A faded province is context only: activating it must keep the group filter (T4, #7).
+    if (target.classList.contains("is-outside-group")) {
+      if (statusNote) {
+        statusNote.textContent = `${target.dataset.province} is outside the ${FP.state.group} filter. Choose All island groups to select it.`;
+      }
+      return;
+    }
+    toggleSelection(target.dataset.province);
   });
   root.addEventListener("keydown", event => {
     const target = event.target.closest("[data-province]");
-    if (!target) return;
+    if (!target || target.classList.contains("is-outside-group")) return;
     const activates = event.key === "Enter" || event.key === " " || event.code === "Space";
     if (!activates) return;
     event.preventDefault();
@@ -50,7 +62,10 @@
     svg.classList.add("province-map");
     svg.classList.toggle("has-selection", Boolean(state.selected));
     const title = svgElement("title", { id: "map-svg-title" }, "Indonesia province map: total registered vehicles in 2025");
-    const desc = svgElement("desc", { id: "map-svg-desc" }, "Five fixed vehicle-count classes: 0 to 500,000; 500,001 to 1,000,000; 1,000,001 to 3,000,000; 3,000,001 to 5,000,000; and over 5,000,000. Select a province with a mouse or keyboard to highlight it across the dashboard. The selected province can be selected again to clear it.");
+    const filtered = state.group === "all"
+      ? ""
+      : " Provinces outside the active island group stay visible as context and are skipped by the keyboard.";
+    const desc = svgElement("desc", { id: "map-svg-desc" }, `Five fixed vehicle-count classes: 0 to 500,000; 500,001 to 1,000,000; 1,000,001 to 3,000,000; 3,000,001 to 5,000,000; and over 5,000,000. Select a province with a mouse or keyboard to highlight it across the dashboard. The selected province can be selected again to clear it.${filtered}`);
     svg.append(title, desc);
 
     const selectedFeature = state.selected
@@ -58,19 +73,24 @@
       : null;
     for (const { feature, province } of features) {
       const rank = classOf(province.total);
-      const path = svgElement("path", {
+      const outsideGroup = state.group !== "all" && province.group !== state.group;
+      const attrs = {
         d: ringPath(feature),
         class: `province-shape map-class-${rank}`,
         "data-province": province.provinsi,
-        tabindex: "0",
-        role: "button",
-        "aria-pressed": String(state.selected === province.provinsi),
-        "aria-label": `${province.provinsi}: ${province.total.toLocaleString("en-US")} registered vehicles in 2025, class ${rank} of 5${state.selected === province.provinsi ? ", selected" : ""}`,
         "fill-rule": "evenodd"
-      });
+      };
+      // Out-of-group shapes stay visible as context but leave the Tab order (T4, #7).
+      if (!outsideGroup) {
+        attrs.tabindex = "0";
+        attrs.role = "button";
+        attrs["aria-pressed"] = String(state.selected === province.provinsi);
+        attrs["aria-label"] = `${province.provinsi}: ${province.total.toLocaleString("en-US")} registered vehicles in 2025, class ${rank} of 5${state.selected === province.provinsi ? ", selected" : ""}`;
+      }
+      const path = svgElement("path", attrs);
       path.append(svgElement("title", {}, `${province.provinsi}: ${province.total.toLocaleString("en-US")} vehicles`));
       path.classList.toggle("is-selected", state.selected === province.provinsi);
-      path.classList.toggle("is-outside-group", state.group !== "all" && province.group !== state.group);
+      path.classList.toggle("is-outside-group", outsideGroup);
       svg.append(path);
     }
 
@@ -94,15 +114,31 @@
     setOutline(selectionOutline, selectedFeature);
     svg.append(selectionOutline, focusOutline);
 
+    // The focus line is visible text for sighted keyboard users; the screen reader
+    // already hears the same facts from the shape's aria-label, so it is hidden here.
+    focusNote = document.createElement("p");
+    focusNote.className = "map-focus-note";
+    focusNote.setAttribute("aria-hidden", "true");
+    // Blocked activations are announced once through this live region.
+    statusNote = document.createElement("p");
+    statusNote.className = "map-status";
+    statusNote.setAttribute("role", "status");
+
     const drawFocusOutline = () => {
       const el = document.activeElement;
       const name = el && svg.contains(el) && el.matches(":focus-visible") ? el.dataset.province : null;
-      setOutline(focusOutline, name ? features.find(({ province }) => province.provinsi === name)?.feature : null);
+      const entry = name ? features.find(({ province }) => province.provinsi === name) : null;
+      setOutline(focusOutline, entry ? entry.feature : null);
+      focusNote.textContent = entry
+        ? `Focused: ${entry.province.provinsi} · ${entry.province.total.toLocaleString("en-US")} vehicles · class ${classOf(entry.province.total)} of 5`
+        : "";
+      if (entry) statusNote.textContent = "";
     };
     svg.addEventListener("focusin", drawFocusOutline);
     svg.addEventListener("focusout", event => {
       if (event.relatedTarget && svg.contains(event.relatedTarget)) return;
       setOutline(focusOutline, null);
+      focusNote.textContent = "";
     });
 
     const legend = document.createElement("ol");
@@ -122,8 +158,10 @@
     const caption = document.createElement("p");
     caption.className = "map-caption";
     caption.textContent = "2025 total vehicles per province. Select a province to highlight it; select it again to clear.";
-    root.replaceChildren(caption, svg, legend);
-    if (focused) root.querySelector(`[data-province="${CSS.escape(focused)}"]`)?.focus();
+    root.replaceChildren(caption, svg, focusNote, statusNote, legend);
+    // Give the keyboard user the same province back, unless the filter moved it out of the Tab order.
+    const next = focused ? root.querySelector(`[data-province="${CSS.escape(focused)}"]`) : null;
+    if (next && next.hasAttribute("tabindex")) next.focus();
   });
 
   function svgElement(tag, attrs, text) {
