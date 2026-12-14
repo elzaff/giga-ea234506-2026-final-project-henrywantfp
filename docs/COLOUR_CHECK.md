@@ -1,15 +1,15 @@
-# Colour check · M3
+# Colour check
 
-The colours are in `css/tokens.css`. The target is at least 3:1 for graphical objects and 4.5:1 for text.
+The Atlas palette lives in [`css/tokens.css`](../css/tokens.css). We target at least 3:1 for meaningful graphical objects and 4.5:1 for normal text. The map uses the five-class [ColorBrewer Purples](https://colorbrewer2.org/#type=sequential&scheme=Purples&n=5) scale. The ranking uses a violet-grey fill. The bus-rate bars and bus category marks share the same colour.
 
 ## Vehicle types
 
 | Type | Colour | Contrast on white | Contrast on the page background |
 |---|---|---|---|
-| Motorcycles | `#137e63` | 5.01:1 | 4.76:1 |
-| Passenger cars | `#863709` | 8.19:1 | 7.78:1 |
-| Trucks | `#909108` | 3.37:1 | 3.20:1 |
-| Buses | `#cf48ab` | 4.06:1 | 3.86:1 |
+| Motorcycles | `#8e7ecf` | 3.48:1 | 3.21:1 |
+| Passenger cars | `#55747f` | 5.01:1 | 4.63:1 |
+| Trucks | `#b37b4b` | 3.59:1 | 3.31:1 |
+| Buses | `#3e424c` | 10.06:1 | 9.29:1 |
 
 In Assignment 2 trucks had 2.53:1 and buses 1.52:1 on white, and all four types were steps of one blue ramp.
 
@@ -17,11 +17,13 @@ In Assignment 2 trucks had 2.53:1 and buses 1.52:1 on white, and all four types 
 
 | Token | Contrast on white |
 |---|---|
-| `--text-muted` | 7.11:1 |
-| `--highlight` | 11.09:1 |
-| `--map-line`, `--control-border` | 4.54:1 |
+| `--text-muted` | 7.55:1 |
+| `--focus` | 8.47:1 |
+| `--map-line` | 8.12:1 |
+| `--control-border` | 5.00:1 |
+| `--measure-bar` | 4.03:1 |
 
-The two lightest map classes are below 3:1 on white by themselves. Every province therefore has a `--map-line` border.
+The three lightest map fills fall below 3:1 on white. A dark boundary marks the shape, and the ranking and table provide exact values. Map relative luminance decreases through all five bins (0.879, 0.600, 0.346, 0.175, 0.053). The class order also holds when shown in greyscale. Selection keeps the original fill on the chosen province and bar. Other active marks are desaturated without lowering opacity. Only the island filter fades provinces and removes them from the Tab order.
 
 ## Colour blindness and greyscale
 
@@ -29,15 +31,13 @@ Distance between each pair of vehicle colours (OKLab distance × 100; higher is 
 
 | Pair | Normal | Protanopia | Deuteranopia | Tritanopia | Greyscale |
 |---|---|---|---|---|---|
-| Motorcycles and passenger cars | 21.6 | 18.3 | 11.3 | 25.7 | 1.63:1 |
-| Motorcycles and trucks | 16.1 | 12.5 | 16.2 | 15.5 | 1.49:1 |
-| Motorcycles and buses | 31.2 | 13.3 | 11.3 | 28.7 | 1.23:1 |
-| Passenger cars and trucks | 24.0 | 25.3 | 19.5 | 23.0 | 2.43:1 |
-| Passenger cars and buses | 25.7 | 24.5 | 22.4 | 18.3 | 2.02:1 |
-| Trucks and buses | 30.7 | 24.7 | 17.9 | 16.1 | 1.21:1 |
+| Motorcycles and passenger cars | 15.2 | 12.8 | 12.6 | 10.9 | 1.44:1 |
+| Motorcycles and trucks | 19.4 | 19.7 | 19.6 | 12.5 | 1.03:1 |
+| Motorcycles and buses | 28.2 | 27.6 | 27.0 | 25.9 | 2.89:1 |
+| Passenger cars and trucks | 16.1 | 10.9 | 15.4 | 18.5 | 1.40:1 |
+| Passenger cars and buses | 16.3 | 17.1 | 15.9 | 16.4 | 2.01:1 |
+| Trucks and buses | 27.4 | 23.5 | 28.0 | 28.1 | 2.80:1 |
 
-In greyscale, trucks and buses (1.21:1) and motorcycles and buses (1.23:1) are close. Colour is not the only cue: a 2 px gap separates the segments, their order is fixed, and every share is printed above its bar.
+Motorcycle and truck fills are close in greyscale (1.03:1). The composition bars have gaps, fixed segment order and printed shares. The map uses a solid selection ring and a dashed focus ring; the ranking uses a bold label and a side rule.
 
-![Map, island groups and trend in normal vision, protanopia, deuteranopia, tritanopia and greyscale](colour-check.png)
-
-**How it was made:** the page was rendered in Microsoft Edge with a colour matrix filter (Machado et al. 2009, full severity; relative luminance for greyscale). The header, ranking, detail panel and data table are hidden in the image. The map and trend come from the M2 branch, with the colours of this branch. This is a simulation; no person with colour blindness has tested the page yet.
+The table uses the Machado et al. (2009) matrices at full severity on linear sRGB, then measures separation in OKLab. Browser vision emulation checks the rendered view; these checks are not user testing with people who have colour vision deficiency. The [earlier colour-check image](colour-check.png) shows the previous palette.

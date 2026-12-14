@@ -1,12 +1,22 @@
 /* owner: Sjankaczar · issue M2 */
-.map-caption, .trend-note { color: var(--text-muted); font-size: .875rem; }
-.map-caption { margin: 0 0 12px; }
-/* Visible name of the province the keyboard focus ring belongs to, then one live region
-   for a blocked activation. Both collapse when empty, so nothing shifts between focus moves. */
-.map-focus-note, .map-status { margin: 8px 0 0; font-size: .875rem; }
-.map-focus-note { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-.map-status { padding-left: 10px; color: var(--text); box-shadow: inset 3px 0 0 var(--highlight); }
-.map-focus-note:empty { display: none; }
+.map-caption { margin: 0 0 12px; color: var(--text-muted); font-size: .875rem; }
+/* Keep one line for hover, keyboard focus and selection below the map. */
+.map-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 .75rem;
+  margin-block-start: 8px;
+  padding: 6px 10px;
+  min-block-size: 2.3rem;
+  border-inline-start: 3px solid var(--focus);
+  background: var(--canvas);
+  color: var(--text-muted);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+}
+.map-readout strong { color: var(--text); }
+.map-status { margin: 8px 0 0; padding-inline-start: 10px; color: var(--text); box-shadow: inset 3px 0 0 var(--text-muted); font-size: .875rem; }
 /* The live region stays rendered when empty, so its first message is still announced. */
 .map-status:empty { margin-top: 0; box-shadow: none; }
 .province-map { display: block; width: 100%; max-height: 480px; }
@@ -20,27 +30,21 @@
   cursor: pointer;
   transition: opacity 120ms ease, fill 120ms ease;
 }
-.province-shape:hover { stroke: var(--map-line); stroke-width: 1.1; filter: brightness(.82); }
+.province-shape:hover:not(.is-selected, .is-outside-group) { stroke: var(--text); stroke-width: 1.8; }
 .province-shape:focus { outline: none; }
 .province-shape.map-class-1 { fill: var(--map-1); }
 .province-shape.map-class-2 { fill: var(--map-2); }
 .province-shape.map-class-3 { fill: var(--map-3); }
 .province-shape.map-class-4 { fill: var(--map-4); }
 .province-shape.map-class-5 { fill: var(--map-5); }
-.province-map.has-selection .province-shape:not(.is-selected):not(.is-outside-group) { opacity: .45; }
 .province-shape.is-outside-group { opacity: .1; }
-.province-shape.is-selected { fill: var(--highlight); stroke: var(--highlight); stroke-width: 3; }
-/* A bright inner halo and dark outer halo make keyboard focus read as a double outline. */
-.province-shape:focus-visible {
-  stroke: var(--highlight);
-  stroke-width: 2;
-  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #17202a);
+/* Unselected provinces and the legend keep their lightness order. Only the
+   group filter changes opacity or whether a province can be selected. */
+#map:has(.province-shape.is-selected) :is(.province-shape:not(.is-selected), .map-swatch) {
+  filter: grayscale(1);
 }
-/* Keep mouse selection visible without changing its blue fill. */
-.province-shape.is-selected { filter: drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 2px #17202a); }
-/* Selection and focus rings are drawn again in their own groups, after every
-   province, so neighbouring shapes never paint over them. Each ring is two
-   parallel lines: a dark stroke with a white core cutting it in half. */
+
+/* Selection has a solid outline; keyboard focus has a dashed outline. */
 .map-outline { pointer-events: none; }
 .map-outline path {
   fill: none;
@@ -48,12 +52,14 @@
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
 }
-.map-outline .outline-base { stroke: #17202a; stroke-width: 5.2; }
-.map-outline .outline-gap { stroke: #fff; stroke-width: 1.4; }
-.map-outline.is-focused .outline-base { stroke-width: 4.6; }
-.map-outline.is-focused .outline-gap { stroke-width: 1.2; }
+.map-outline .outline-base { stroke: var(--text); stroke-width: 5; }
+.map-outline .outline-gap { stroke: var(--surface); stroke-width: 2; }
+.map-outline.is-focused path { stroke-dasharray: 4 5; }
+.map-outline.is-focused .outline-base { stroke: var(--focus); stroke-width: 7; }
+.map-outline.is-focused .outline-gap { stroke-width: 4; }
 .map-legend { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
-.map-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: .75rem; font-variant-numeric: tabular-nums; }
+.map-legend li { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.map-legend li span:last-child { overflow-wrap: anywhere; }
 .map-swatch { flex: 0 0 16px; height: 16px; border: 1px solid var(--map-line); }
 .map-swatch.map-class-1 { background: var(--map-1); }
 .map-swatch.map-class-2 { background: var(--map-2); }

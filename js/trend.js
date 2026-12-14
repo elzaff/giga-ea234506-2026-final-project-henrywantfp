@@ -10,36 +10,21 @@
     { key: "motorcycles", name: "Motorcycles", column: 4, color: "var(--motorcycle)" }
   ];
   const width = 900, height = 230;
-  const left = 80, right = 740, top = 20, bottom = 178;
+  const left = 80, right = 740, top = 32, bottom = 178;
   const maxY = 180000000;
   let selectedYear = null;
 
-  // A province, filter or sort change only redraws the chart. The chosen year
-  // stays selected, and render() reopens its tooltip so the muted bars always
-  // have a visible explanation. Reset clears the year: it restores the start view.
-  FP.subscribe(() => {
-    render();
-  });
-  document.getElementById("reset").addEventListener("click", () => {
-    // FP.reset() emits no update when the dashboard is already at its defaults,
-    // so clear a trend-only selection here as well.
-    selectedYear = null;
-    render();
-  });
+  // National history does not depend on the current province, sort, or island filter.
+  render();
 
   function render() {
     const section = document.createElement("section");
     section.className = "trend-chart";
-    const heading = document.createElement("h3");
-    heading.textContent = "National vehicle fleet, 2015–2025";
-    const start = HISTORY[0][5], end = HISTORY[HISTORY.length - 1][5];
-    const increase = ((end / start - 1) * 100).toFixed(1);
+    const start = HISTORY[0][5], end = HISTORY.at(-1)[5];
+    const increase = FP.oneDecimal((end / start - 1) * 100);
     const summary = document.createElement("p");
     summary.className = "trend-summary";
-    summary.textContent = `National total: ${start.toLocaleString("en-US")} in 2015 to ${end.toLocaleString("en-US")} in 2025, an increase of ${increase}%. This is a national trend, not growth per province.`;
-    const instruction = document.createElement("p");
-    instruction.className = "trend-instruction";
-    instruction.textContent = "Select a year’s bar to see the count for each vehicle type.";
+    summary.textContent = `The national fleet grew from ${FP.oneDecimal(start / 1e6)} to ${FP.oneDecimal(end / 1e6)} million vehicles. Select a bar for that year's national counts by type.`;
     const legend = document.createElement("ul");
     legend.className = "trend-legend";
     for (const type of types) {
@@ -51,11 +36,9 @@
       item.append(swatch, document.createTextNode(type.name));
       legend.append(item);
     }
-    const tooltip = document.createElement("div");
-    tooltip.className = "trend-tooltip";
-    tooltip.hidden = true;
-    tooltip.setAttribute("role", "status");
-    tooltip.setAttribute("aria-live", "polite");
+    const readout = document.createElement("div");
+    readout.className = "trend-readout";
+    readout.setAttribute("role", "status");
 
     const svg = el("svg", {
       viewBox: `0 0 ${width} ${height}`,
@@ -63,14 +46,14 @@
       "aria-labelledby": "trend-svg-title trend-svg-desc"
     });
     svg.append(
-      el("title", { id: "trend-svg-title" }, "National vehicle fleet by year, 2015 to 2025"),
-      el("desc", { id: "trend-svg-desc" }, "Each stacked bar shows passenger cars, buses, trucks and motorcycles, in the order of the colour legend. A line connects the annual national totals. Activate a year bar for its exact counts.")
+      el("title", { id: "trend-svg-title" }, "National vehicle registrations by year, 2015 to 2025"),
+      el("desc", { id: "trend-svg-desc" }, `The line shows the national total, up ${increase}% since 2015. Each stack shows vehicle types. Select a year for its counts.`)
     );
 
     for (const tick of [0, 60000000, 120000000, 180000000]) {
       const y = yOf(tick);
       svg.append(el("line", { x1: left, x2: right, y1: y, y2: y, class: "trend-gridline" }));
-      svg.append(el("text", { x: left - 20, y: y + 4, class: "trend-tick", "text-anchor": "end" }, tick === 0 ? "0" : `${tick / 1000000}m`));
+      svg.append(el("text", { x: left - 20, y: y + 4, class: "trend-tick", "text-anchor": "end" }, tick === 0 ? "0" : `${tick / 1e6}m`));
     }
 
     const step = (right - left) / (HISTORY.length - 1);
@@ -80,12 +63,12 @@
       const year = row[0];
       const x = left + index * step;
       const bar = el("g", {
-        class: `trend-year-target${selectedYear === null ? "" : selectedYear === year ? " is-selected" : " is-muted"}`,
+        class: "trend-year-target",
         role: "button",
         tabindex: "0",
-        "aria-pressed": String(selectedYear === year),
+        "aria-pressed": "false",
         "data-year": year,
-        "aria-label": `${year}, total ${row[5].toLocaleString("en-US")}. Show counts by type.`
+        "aria-label": `${year}, ${FP.count(row[5])} vehicles`
       });
       let accumulated = 0;
       for (const type of types) {
@@ -112,15 +95,14 @@
         height: bottom - yOf(row[5]),
         class: "trend-bar-hit"
       }));
-      bar.addEventListener("click", () => toggleYear(year, bar, svg, section, tooltip));
+      const toggle = () => selectYear(selectedYear === year ? null : year, svg, readout);
+      bar.addEventListener("click", toggle);
       bar.addEventListener("keydown", event => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          toggleYear(year, bar, svg, section, tooltip);
+          toggle();
         } else if (event.key === "Escape") {
-          selectedYear = null;
-          tooltip.hidden = true;
-          updateSelection(svg);
+          selectYear(null, svg, readout);
         }
       });
       svg.append(bar);
@@ -141,74 +123,36 @@
       const y = (yOf(bounds[i]) + yOf(bounds[i + 1])) / 2;
       svg.append(el("text", { x: 765, y, class: "trend-type-label" }, types[i].name));
     }
-    // The legend sits under the chart, like the map's class legend, so an open
-    // tooltip above a bar can never cover it.
-    section.append(heading, summary, instruction, svg, legend, tooltip);
+    const endY = yOf(end);
+    svg.append(
+      el("line", { x1: right, x2: right, y1: endY - 4, y2: endY - 12, class: "trend-anchor", "aria-hidden": "true" }),
+      el("text", { x: right, y: endY - 17, class: "trend-anchor-label", "text-anchor": "end", "aria-hidden": "true" }, `+${increase}% since 2015`)
+    );
+    const scroller = document.createElement("div");
+    scroller.className = "trend-scroll";
+    scroller.append(svg);
+    section.append(summary, scroller, legend, readout);
     root.replaceChildren(section);
-    // The chart is rebuilt on every dashboard change, so restore the tooltip
-    // for the year that is still selected instead of leaving its bars muted
-    // with no visible counts.
-    if (selectedYear !== null) {
-      const target = svg.querySelector(`[data-year="${selectedYear}"]`);
-      if (target) showTooltip(selectedYear, target, section, tooltip);
-    }
+    document.getElementById("reset").addEventListener("click", () => selectYear(null, svg, readout));
   }
 
-  function toggleYear(year, target, svg, section, tooltip) {
-    if (selectedYear === year) {
-      selectedYear = null;
-      tooltip.hidden = true;
-      updateSelection(svg);
-      return;
-    }
+  function selectYear(year, svg, readout) {
     selectedYear = year;
-    updateSelection(svg);
-    showTooltip(year, target, section, tooltip);
-  }
-
-  function updateSelection(svg) {
     for (const bar of svg.querySelectorAll(".trend-year-target")) {
       const selected = Number(bar.getAttribute("data-year")) === selectedYear;
       bar.classList.toggle("is-selected", selected);
-      bar.classList.toggle("is-muted", selectedYear !== null && !selected);
       bar.setAttribute("aria-pressed", String(selected));
     }
-  }
-
-  function showTooltip(year, target, section, tooltip) {
-    const row = HISTORY.find(item => item[0] === year);
-    tooltip.replaceChildren();
-    const title = document.createElement("strong");
-    title.textContent = String(year);
-    tooltip.append(title);
-    for (const type of types) {
-      const line = document.createElement("div");
-      line.className = "trend-tooltip-row";
-      const label = document.createElement("span");
-      label.textContent = type.name;
-      const value = document.createElement("strong");
-      value.textContent = row[type.column].toLocaleString("en-US");
-      line.append(label, value);
-      tooltip.append(line);
+    if (year === null) {
+      readout.replaceChildren();
+      return;
     }
-    const total = document.createElement("div");
-    total.className = "trend-tooltip-total";
-    total.textContent = `Total: ${row[5].toLocaleString("en-US")}`;
-    tooltip.append(total);
-    tooltip.hidden = false;
-
-    const sectionBox = section.getBoundingClientRect();
-    const targetBox = target.getBoundingClientRect();
-    const gap = 8;
-    const tooltipWidth = tooltip.offsetWidth;
-    const tooltipHeight = tooltip.offsetHeight;
-
-    // Open above the selected bar, centred on it, and keep it inside the chart.
-    const barCenter = targetBox.left - sectionBox.left + targetBox.width / 2;
-    const leftPosition = Math.max(gap, Math.min(barCenter - tooltipWidth / 2, section.clientWidth - tooltipWidth - gap));
-    const topPosition = Math.max(gap, targetBox.top - sectionBox.top - tooltipHeight - gap);
-    tooltip.style.left = `${leftPosition}px`;
-    tooltip.style.top = `${topPosition}px`;
+    const row = HISTORY.find(item => item[0] === year);
+    const title = document.createElement("strong");
+    title.textContent = `${year} · ${FP.count(row[5])} vehicles`;
+    const counts = document.createElement("p");
+    counts.textContent = types.map(type => `${type.name} ${FP.count(row[type.column])}`).join(" · ");
+    readout.replaceChildren(title, counts);
   }
 
   function yOf(value) { return bottom - value / maxY * (bottom - top); }

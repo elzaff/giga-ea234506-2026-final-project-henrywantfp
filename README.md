@@ -103,11 +103,11 @@ These are proposed tasks. The final wording is fixed in [D5](https://github.com/
 | View | Encoding | Why |
 | --- | --- | --- |
 | Ranking | Position and bar length, starting at zero, sorted | Readers compare bar ends on a common scale and find the largest value at the top |
-| Map | Grey ramp from light to dark, 5 fixed classes: 0–500,000; 500,001–1,000,000; 1,000,001–3,000,000; 3,000,001–5,000,000; and over 5,000,000 | Lightness shows the order of the classes. The map shows where; the data table gives exact counts |
+| Map | Purple ramp from light to dark, 5 fixed classes: 0–500,000; 500,001–1,000,000; 1,000,001–3,000,000; 3,000,001–5,000,000; and over 5,000,000 | Lightness shows the order of the classes. The map shows where; the data table gives exact counts |
 | National trend | Stacked annual bars by vehicle type with a connected national-total line; select a year for its vehicle counts | The stacked bars compare the national fleet composition over time, while the line shows the total trend. This is a national trend, not province-level growth. |
 | Vehicle types | Different hues with a legend and direct labels where they fit on the 2025 stack | Types are categories, so one light-to-dark ramp would suggest an order that does not exist |
 | Buses per 1,000 | Its own chart | Buses are about 0.2% of the fleet and disappear inside a stacked bar |
-| Selected province | Outline and accent colour, the rest faded | It stands out at once and does not depend on colour alone |
+| Selected province | Solid outline on the map; side rule and bold name in the ranking and table | Other active shapes and bars go grey, not transparent. Selection keeps every map class, bar length and numeric label readable |
 
 Two problems from Assignment 2 that we fix here: trucks and buses had a contrast of only 2.53:1 and 1.52:1 against white, below the 3:1 minimum for graphics. Three of the four vehicle colours were also used for map classes. See the [colour check](docs/COLOUR_CHECK.md) for the revised palette.
 

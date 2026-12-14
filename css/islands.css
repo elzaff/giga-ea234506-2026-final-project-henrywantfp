@@ -20,15 +20,18 @@
 .bus-table .bus-cell { width: 60%; padding-block: 0; }
 .bus-plot { position: relative; height: 36px; padding-block: 9px; }
 .bus-bar { display: block; height: 18px; background: var(--bus); }
-.bus-mean { position: absolute; top: 0; bottom: 0; border-left: 2px dashed var(--text); }
+.bus-mean {
+  position: absolute;
+  inset-block: 0;
+  border-inline-start: 2px dashed var(--text);
+  filter: drop-shadow(-1px 0 var(--surface)) drop-shadow(1px 0 var(--surface));
+}
 
-/* the island group chosen in the filter: rule, bold name and tint. Nothing fades,
-   because the paler colours would drop below 3:1. Blue stays for the selected province. */
+/* Island filter state uses a rule and a bold name, not the province selection colour. */
 .islands-table .is-chosen { background: var(--canvas); box-shadow: inset 5px 0 0 var(--text); }
 .islands-table .is-chosen th { font-weight: 700; }
 
 .islands-note { margin-top: 12px; font-size: 0.875rem; color: var(--text-muted); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 @media (max-width: 600px) {
   .islands-table { font-size: 0.75rem; }

@@ -15,6 +15,10 @@ window.FP = (() => {
     sepeda_motor: "Motorcycle share"
   };
   const DEFAULTS = { selected: null, sort: "total", group: "all" };
+  const count = new Intl.NumberFormat("en-US", { maximumFractionDigits: 0 }).format;
+  const oneDecimal = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format;
+  const twoDecimals = new Intl.NumberFormat("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format;
+  const groupLabel = key => key === "all" ? "All island groups" : key;
 
   const groupOf = {};
   for (const [group, names] of Object.entries(ISLAND_GROUPS)) {
@@ -63,8 +67,8 @@ window.FP = (() => {
 
   function format(p, sort = state.sort) {
     const v = value(p, sort);
-    if (sort === "total") return v.toLocaleString("en-US");
-    return sort === "bus_per_1000" ? v.toFixed(2) : `${v.toFixed(2)}%`;
+    if (sort === "total") return count(v);
+    return sort === "bus_per_1000" ? twoDecimals(v) : `${twoDecimals(v)}%`;
   }
 
   function view() {
@@ -84,6 +88,10 @@ window.FP = (() => {
     subscribe(render) { subscribers.push(render); run(render); },
     value,
     format,
+    count,
+    oneDecimal,
+    twoDecimals,
+    groupLabel,
     view
   };
 })();

@@ -11,7 +11,6 @@
     { key: "truk", label: "Trucks" },
     { key: "bus", label: "Buses" }
   ];
-  const count = n => n.toLocaleString("en-US");
 
   root.addEventListener("click", event => {
     const button = event.target.closest("button[data-province]");
@@ -26,22 +25,21 @@
     // A share sort gets its own column; total and buses per 1,000 already have one.
     const shareSort = TYPES.some(t => t.key === state.sort);
 
-    const where = state.group === "all" ? "all 38 provinces" : `the ${list.length} provinces of ${state.group}`;
     const columns = [
       { label: "Rank", cell: (p, i) => String(i + 1), numeric: true },
       { label: "Province", header: true },
       { label: "Island group", cell: p => p.group },
       ...(shareSort ? [{ label: FP.SORTS[state.sort], cell: p => FP.format(p, state.sort), numeric: true, sorted: true }] : []),
-      { label: "Total vehicles", cell: p => count(p.total), numeric: true, sorted: state.sort === "total" },
-      ...TYPES.map(t => ({ label: t.label, cell: p => count(p[t.key]), numeric: true })),
-      { label: "Buses per 1,000 vehicles", cell: p => FP.format(p, "bus_per_1000"), numeric: true, sorted: state.sort === "bus_per_1000" }
+      { label: FP.SORTS.total, cell: p => FP.count(p.total), numeric: true, sorted: state.sort === "total" },
+      ...TYPES.map(t => ({ label: t.label, cell: p => FP.count(p[t.key]), numeric: true })),
+      { label: FP.SORTS.bus_per_1000, cell: p => FP.format(p, "bus_per_1000"), numeric: true, sorted: state.sort === "bus_per_1000" }
     ];
 
     const table = document.createElement("table");
     table.className = "data-table";
 
     const caption = document.createElement("caption");
-    caption.textContent = `Registered vehicles in ${where}, 2025, sorted by ${FP.SORTS[state.sort].toLowerCase()}, highest first. Counts are units; shares are percent of the province's vehicles. 2025 figures are provisional (BPS). Select a province name to see its details.`;
+    caption.textContent = `${FP.groupLabel(state.group)} · ${list.length} provinces · Sorted by ${FP.SORTS[state.sort].toLowerCase()}.`;
     table.append(caption);
 
     const headRow = table.createTHead().insertRow();
@@ -84,7 +82,7 @@
     scroller.className = "table-scroll";
     scroller.tabIndex = 0;
     scroller.setAttribute("role", "region");
-    scroller.setAttribute("aria-label", "Data table, scrolls sideways");
+    scroller.setAttribute("aria-label", "Vehicle data table, scrolls sideways");
     scroller.append(table);
     root.replaceChildren(scroller);
 

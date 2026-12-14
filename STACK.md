@@ -12,7 +12,7 @@
 | Scripts | Ordinary `<script src>` tags in a fixed order, no ES modules |
 | Data | BPS figures and province boundaries as JavaScript files in `data/` (`window.KENDARAAN_2025`, `HISTORY`, `PROVINCE_GEO`, `ISLAND_GROUPS`) |
 | Styles | Plain CSS, colour tokens in `css/tokens.css`, one file per view |
-| Fonts | System fonts only (`Inter` if installed, otherwise `system-ui`) |
+| Fonts | Plus Jakarta Sans (OFL), embedded in [`css/atlas-font.css`](css/atlas-font.css) for offline use, with a system fallback |
 | Check | `tests/state.test.js` and `tests/ranking.test.js`, run with Node.js, no packages |
 | Hosting | GitHub Pages from `main`, root folder: <https://elzaff.github.io/giga-ea234506-2026-final-project-henrywantfp/> |
 

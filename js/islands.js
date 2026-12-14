@@ -36,13 +36,13 @@
   function composition() {
     const rows = [...groups].sort((a, b) => b.shares[0] - a.shares[0]).map(g => `
       <tbody data-group="${esc(g.name)}">
-        <tr><th scope="row">${esc(g.name)}</th>${g.shares.map((s, i) => `<td>${swatch(TYPES[i])}${s.toFixed(i === 3 ? 2 : 1)}%</td>`).join("")}</tr>
+        <tr><th scope="row">${esc(g.name)}</th>${g.shares.map((s, i) => `<td>${swatch(TYPES[i])}${i === 3 ? FP.twoDecimals(s) : FP.oneDecimal(s)}%</td>`).join("")}</tr>
         <tr aria-hidden="true"><td colspan="5"><div class="share-bar">${g.shares.map((s, i) => `<span style="flex-grow:${s};background:var(${TYPES[i].colour})"></span>`).join("")}</div></td></tr>
       </tbody>`).join("");
     return `<div>
-      <h3 id="share-title">Share of each vehicle type</h3>
+      <h3 id="share-title">Vehicle mix</h3>
       <table class="islands-table" aria-labelledby="share-title">
-        <caption>Percent of the vehicles in each island group, 2025. Highest motorcycle share first.</caption>
+        <caption>Each row is one island group, ordered by motorcycle share.</caption>
         <thead><tr><th scope="col">Island group</th>${TYPES.map(t => `<th scope="col">${t.label}</th>`).join("")}</tr></thead>
         ${rows}
       </table>
@@ -55,15 +55,15 @@
     const rows = sorted.map(g => `
         <tr data-group="${esc(g.name)}"><th scope="row">${esc(g.name)}</th>
           <td class="bus-cell" aria-hidden="true"><div class="bus-plot"><span class="bus-bar" style="width:${pct(g.bus)}%"></span><span class="bus-mean" style="left:${pct(national)}%"></span></div></td>
-          <td>${g.bus.toFixed(2)}</td></tr>`).join("");
+          <td>${FP.twoDecimals(g.bus)}</td></tr>`).join("");
     return `<div>
-      <h3 id="bus-title">Buses per 1,000 vehicles</h3>
+      <h3 id="bus-title">${FP.SORTS.bus_per_1000}</h3>
       <table class="islands-table bus-table" aria-labelledby="bus-title">
-        <caption>2025, highest first. Bars start at zero. The dashed line is the Indonesian average, ${national.toFixed(2)}.</caption>
-        <thead class="visually-hidden"><tr><th scope="col">Island group</th><td></td><th scope="col">Buses per 1,000 vehicles</th></tr></thead>
+        <caption>The dashed line marks the national rate (${FP.twoDecimals(national)}).</caption>
+        <thead class="visually-hidden"><tr><th scope="col">Island group</th><td></td><th scope="col">${FP.SORTS.bus_per_1000}</th></tr></thead>
         <tbody>${rows}</tbody>
       </table>
-      <p class="islands-note">Sumatera is above the average because of one province. Without Jambi its figure falls from ${groups.find(g => g.name === "Sumatera").bus.toFixed(2)} to ${withoutJambi.toFixed(2)}, below the average.</p>
+      <p class="islands-note">Without Jambi, Sumatera falls from ${FP.twoDecimals(groups.find(g => g.name === "Sumatera").bus)} to ${FP.twoDecimals(withoutJambi)}, below the national rate.</p>
     </div>`;
   }
 

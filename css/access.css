@@ -1,22 +1,21 @@
 /* owner: ilena031 · issue M4 · detail panel, text summary and data table */
 
-/* ── text summary: always visible, so sighted readers get the same sentence a screen reader hears ── */
-.detail-summary {
-  margin-bottom: 16px;
-  padding: 8px 12px;
-  border-left: 3px solid var(--hairline);
-  font-size: 0.875rem;
-  color: var(--text-muted);
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 #detail:focus { outline: none; }
-#detail:focus-visible { outline: 3px solid var(--highlight); outline-offset: 2px; }
+#detail:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 /* ── detail panel ── */
-.detail-empty p + p { margin-top: 8px; }
-
-.detail-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 16px; }
-.detail-name { font-size: 1.5rem; font-weight: 700; line-height: 1.25; box-shadow: inset 5px 0 0 var(--highlight); padding-left: 13px; }
-.detail-group { margin-top: 4px; padding-left: 13px; font-size: 0.875rem; color: var(--text-muted); }
+.detail-empty { font-size: .875rem; color: var(--text-muted); }
+.detail-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: start; gap: 4px 12px; margin-bottom: 12px; }
+.detail-name { font-size: 1.5rem; font-weight: 750; line-height: 1.25; }
+.detail-group { margin-top: 4px; font-size: 0.875rem; color: var(--text-muted); }
 
 .detail-clear {
   flex: none;
@@ -44,8 +43,8 @@
 
 .detail-types { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
 .detail-types td:first-of-type { font-weight: 700; } /* the count of each type */
-.detail-types caption { text-align: left; margin-bottom: 4px; color: var(--text-muted); }
-.detail-types th, .detail-types td { padding: 6px 8px; border-bottom: 1px solid var(--hairline); }
+.detail-types th, .detail-types td { padding: 6px 5px; border-bottom: 1px solid var(--hairline); }
+.detail-types td { white-space: nowrap; }
 .detail-types thead th { font-weight: 400; color: var(--text-muted); text-align: right; }
 .detail-types thead th:first-child, .detail-types tbody th { text-align: left; font-weight: 400; }
 .detail-types td { text-align: right; }
@@ -84,9 +83,9 @@
 }
 .data-table tbody th button:hover { text-decoration-color: var(--text); }
 
-/* same three marks as the ranking: rule on the left, bold name, accent */
-.data-table tr.is-selected { box-shadow: inset 5px 0 0 var(--highlight); }
-.data-table tr.is-selected th button { font-weight: 700; color: var(--highlight); text-decoration-color: var(--highlight); }
+/* Match the ranking's side rule and keep the selected name easy to scan. */
+.data-table tr.is-selected { box-shadow: inset 3px 0 0 var(--text); }
+.data-table tr.is-selected th button { font-weight: 700; text-decoration-color: currentColor; }
 
 /* ── S2 (#9): jump to the details when they are off screen ── */
 .detail-jump {
@@ -98,9 +97,9 @@
   width: min(calc(100% - 32px), 28rem);
   min-height: 44px;
   padding: 10px 16px;
-  background: var(--highlight);
-  color: #ffffff;
-  border: 2px solid #ffffff;
+  background: var(--text);
+  color: var(--surface);
+  border: 2px solid var(--surface);
   border-radius: 4px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
   font: inherit;

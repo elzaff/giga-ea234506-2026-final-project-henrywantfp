@@ -8,7 +8,7 @@
 /* name | bar | value: the bars share one left edge, so their lengths compare directly */
 .ranking-row {
   display: grid;
-  grid-template-columns: minmax(6rem, 10rem) 1fr 5rem;
+  grid-template-columns: minmax(6rem, 10rem) minmax(0, 1fr) 5rem;
   align-items: center;
   gap: 8px;
   width: 100%;
@@ -18,7 +18,7 @@
 }
 .ranking-name { overflow-wrap: anywhere; }
 .ranking-track { height: 14px; }
-.ranking-bar { display: block; height: 100%; min-width: 1px; background: var(--map-4); }
+.ranking-bar { display: block; height: 100%; min-width: 1px; background: var(--measure-bar); }
 .ranking-value { text-align: right; font-variant-numeric: tabular-nums; }
 
 /* every bar is a button: reset the browser look, keep the global focus outline */
@@ -35,37 +35,12 @@ button.ranking-row {
 }
 button.ranking-row:hover { background: var(--canvas); }
 
-/* The selection is marked three ways, so it never depends on colour alone:
-   a thick rule on the left, a bold name and the accent fill. Every other bar fades. */
-/* 0.75 keeps the faded bars at 3:1 against the panel */
-.has-selection .ranking-bar { opacity: 0.75; }
-.has-selection .ranking-row:not(.is-selected) { color: var(--text-muted); }
-/* Gestalt grouping (Week 03): proximity is weak because the name, bar and value
-   are far apart; common fate and continuity are weak because a row forms no
-   shared pattern; similarity is weak because its colours differ; closure is
-   absent because a row has no enclosing shape; and symmetry is absent because
-   its contents are not symmetric. Common region is the applicable principle:
-   the gradient and shadows act as a softly styled border around the selected
-   row, grouping its name, bar and value so readers can find and scan that row.
-   These are functional grouping cues, not decoration. */
-.ranking-row.is-selected {
-  position: relative;
-  z-index: 1;
-  background: linear-gradient(
-    to bottom,
-    rgb(17 17 17 / 10%) 0,
-    transparent 4px,
-    transparent calc(100% - 4px),
-    rgb(17 17 17 / 8%) 100%
-  ), var(--surface);
-  border-radius: 4px;
-  box-shadow:
-    inset 5px 0 0 var(--highlight),
-    inset -2px 0 2px rgb(17 17 17 / 12%),
-    inset -1px 0 0 rgb(17 17 17 / 8%);
+/* Keep the row easy to spot without changing bar lengths or fading values. */
+.ranking-list:has(.is-selected) .ranking-row:not(.is-selected) .ranking-bar {
+  filter: grayscale(1);
 }
-.ranking-row.is-selected .ranking-name { font-weight: 700; }
-.ranking-row.is-selected .ranking-bar { opacity: 1; background: var(--highlight); }
+button.ranking-row.is-selected { box-shadow: inset 3px 0 0 var(--text); }
+.ranking-row.is-selected :is(.ranking-name, .ranking-value) { font-weight: 700; }
 
 /* narrow screens: the bar gets its own line, so its length stays readable */
 @media (max-width: 600px) {

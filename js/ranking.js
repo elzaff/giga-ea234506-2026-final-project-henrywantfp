@@ -20,16 +20,18 @@
     // First line of the ranking, so nobody reads the bars as another measure or group (T3, #30).
     const scope = document.createElement("p");
     scope.className = "ranking-scope";
-    const group = state.group === "all" ? "All island groups" : state.group;
-    scope.textContent = `${FP.SORTS[state.sort]} · ${group} · ${list.length} provinces`;
+    scope.textContent = `${FP.SORTS[state.sort]} · ${FP.groupLabel(state.group)} · ${list.length} provinces`;
 
     const caption = document.createElement("p");
     caption.className = "ranking-caption";
-    caption.textContent = "Highest first. Bars start at zero. Select a bar to see its details.";
+    caption.textContent = state.sort === "total"
+      ? "Select a province to see its vehicle counts and shares."
+      : state.sort === "bus_per_1000"
+        ? "Rates compare provinces of different fleet sizes. The map still shows total vehicles."
+        : "Shares are percentages of each province’s vehicles. The map still shows total vehicles.";
 
     const ol = document.createElement("ol");
     ol.className = "ranking-list";
-    ol.classList.toggle("has-selection", list.some(p => p.provinsi === state.selected));
     for (const p of list) ol.append(row(p, max, state));
     root.replaceChildren(scope, caption, ol);
 

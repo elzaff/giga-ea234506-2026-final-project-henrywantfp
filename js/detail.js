@@ -15,17 +15,16 @@
 
   // Facts a reader must know before trusting a number. Keys are province names in data.js.
   const NOTES = {
-    "Jambi": "Jambi's bus count is unusually high: 11.25 per 1,000 vehicles, against 3.83 for the next province. BPS published this figure; the reason is not in the data.",
-    "Papua": "Papua was split in 2022. Papua Selatan, Papua Tengah and Papua Pegunungan have their own figures only from 2025.",
-    "Papua Barat": "Papua Barat Daya was split off in 2022 and has its own figures only from 2025.",
-    "Papua Selatan": "A new province: it has its own figures only from 2025.",
-    "Papua Tengah": "A new province: it has its own figures only from 2025.",
-    "Papua Pegunungan": "A new province: it has its own figures only from 2025.",
-    "Papua Barat Daya": "A new province: it has its own figures only from 2025."
+    "Jambi": "Jambi has 11.25 buses per 1,000 vehicles, against 3.83 for the next province. The BPS data does not explain the gap.",
+    "Papua": "Papua was split in 2022. Separate counts for Papua Selatan, Papua Tengah and Papua Pegunungan start in 2025.",
+    "Papua Barat": "Papua Barat Daya split off in 2022. Its separate counts start in 2025.",
+    "Papua Selatan": "Separate counts for this province start in 2025.",
+    "Papua Tengah": "Separate counts for this province start in 2025.",
+    "Papua Pegunungan": "Separate counts for this province start in 2025.",
+    "Papua Barat Daya": "Separate counts for this province start in 2025."
   };
 
-  const count = n => n.toLocaleString("en-US");
-  const NATIONAL_BUS_RATE = (FP.national.bus / FP.national.total * 1000).toFixed(2);
+  const NATIONAL_BUS_RATE = FP.twoDecimals(FP.national.bus / FP.national.total * 1000);
 
   // Rank among all 38 provinces, not only the ones the filter shows. Same order as FP.view().
   function rank(p, sort, list = FP.provinces) {
@@ -34,7 +33,7 @@
   }
 
   const summary = document.createElement("p");
-  summary.className = "detail-summary";
+  summary.className = "visually-hidden";
   summary.setAttribute("aria-live", "polite");
   const body = document.createElement("div");
   root.replaceChildren(summary, body);
@@ -63,8 +62,7 @@
     jump.hidden = !show;
     document.body.classList.toggle("has-detail-jump", show);
     if (show) {
-      jump.textContent = `Show details of ${name} ${below ? "↓" : "↑"}`;
-      jump.setAttribute("aria-label", `Show details of ${name}`);
+      jump.textContent = `Show details for ${name} ${below ? "↓" : "↑"}`;
     }
   }
   let queued = false;
@@ -99,22 +97,20 @@
 
   function overview(state) {
     const list = FP.view();
-    const where = state.group === "all" ? "all 38 provinces" : `${list.length} provinces of ${state.group}`;
     const top = list[0];
-    return `Showing ${where}, sorted by ${FP.SORTS[state.sort].toLowerCase()}. Highest: ${top.provinsi}, ${FP.format(top, state.sort)}. No province selected.`;
+    return `${FP.groupLabel(state.group)}: ${list.length} provinces. Highest by ${FP.SORTS[state.sort].toLowerCase()}: ${top.provinsi}, ${FP.format(top, state.sort)}. No province selected.`;
   }
 
   function describe(p, state) {
-    const byTotal = `${count(p.total)} vehicles, rank ${rank(p, "total")} of 38 by total`;
+    const byTotal = `${FP.count(p.total)} vehicles, rank ${rank(p, "total")} of 38`;
     const bySort = state.sort === "total" ? "" : `; ${FP.SORTS[state.sort].toLowerCase()} ${FP.format(p, state.sort)}, rank ${rank(p, state.sort)} of 38`;
-    return `Selected ${p.provinsi}, ${p.group}: ${byTotal}${bySort}.`;
+    return `Selected ${p.provinsi}, ${p.group}. ${byTotal}${bySort}.`;
   }
 
   function empty() {
     const wrap = document.createElement("div");
     wrap.className = "detail-empty";
-    wrap.innerHTML = `<p>Select a province on the map, in the ranking or in the data table.</p><p class="detail-note"></p>`;
-    wrap.querySelector(".detail-note").textContent = `Indonesia: ${count(FP.national.total)} vehicles, ${NATIONAL_BUS_RATE} buses per 1,000.`;
+    wrap.textContent = "Choose a province on the map or in the ranking to see its vehicle counts and shares.";
     return wrap;
   }
 
@@ -127,19 +123,19 @@
     head.innerHTML = `<div><p class="detail-name"></p><p class="detail-group"></p></div>
       <button type="button" class="detail-clear" data-action="clear">Clear selection</button>`;
     head.querySelector(".detail-name").textContent = p.provinsi;
-    head.querySelector(".detail-group").textContent = `${p.group} · ${groupRankText(p, state)}`;
+    head.querySelector(".detail-group").textContent = groupRankText(p, state);
     head.querySelector(".detail-clear").setAttribute("aria-label", `Clear selection of ${p.provinsi}`);
 
     const facts = document.createElement("dl");
     facts.className = "detail-facts";
-    addFact(facts, "Total vehicles", count(p.total), `rank ${rank(p, "total")} of 38`);
-    addFact(facts, "Buses per 1,000 vehicles", FP.format(p, "bus_per_1000"),
-      `rank ${rank(p, "bus_per_1000")} of 38 · Indonesia ${NATIONAL_BUS_RATE}`);
+    addFact(facts, FP.SORTS.total, FP.count(p.total), `rank ${rank(p, "total")} of 38`);
+    addFact(facts, FP.SORTS.bus_per_1000, FP.format(p, "bus_per_1000"),
+      `rank ${rank(p, "bus_per_1000")} of 38 · national ${NATIONAL_BUS_RATE}`);
 
     const types = document.createElement("table");
     types.className = "detail-types";
-    types.innerHTML = `<caption>Vehicles in ${escapeHtml(p.provinsi)} by type, 2025</caption>
-      <thead><tr><th scope="col">Type</th><th scope="col">Vehicles</th><th scope="col">Share</th><th scope="col">Rank by share</th></tr></thead>
+    types.innerHTML = `<caption class="visually-hidden">Vehicles in ${escapeHtml(p.provinsi)} by type, 2025</caption>
+      <thead><tr><th scope="col">Type</th><th scope="col">Count</th><th scope="col">Share</th><th scope="col">Share rank</th></tr></thead>
       <tbody></tbody>`;
     const tbody = types.querySelector("tbody");
     for (const t of TYPES) {
@@ -149,7 +145,7 @@
       tr.querySelector(".swatch").style.background = `var(${t.colour})`;
       tr.querySelector("th").append(t.label);
       const cells = tr.querySelectorAll("td");
-      cells[0].textContent = count(p[t.key]);
+      cells[0].textContent = FP.count(p[t.key]);
       cells[1].textContent = FP.format(p, t.key);
       cells[2].textContent = `${rank(p, t.key)} of 38`;
       tbody.append(tr);
@@ -159,7 +155,7 @@
     // so the counts come first and the two summary figures follow in ordinary type.
     wrap.append(head, types, facts);
 
-    // "Provisional" is stated once, in the page header and the table caption, not again here.
+    // The header states that 2025 data is provisional.
     if (NOTES[p.provinsi]) {
       const note = document.createElement("p");
       note.className = "detail-note";
@@ -171,7 +167,7 @@
 
   function groupRankText(p, state) {
     const members = FP.provinces.filter(q => q.group === p.group);
-    return `rank ${rank(p, state.sort, members)} of ${members.length} in ${p.group} by ${FP.SORTS[state.sort].toLowerCase()}`;
+    return `Rank ${rank(p, state.sort, members)} of ${members.length} in ${p.group} by ${FP.SORTS[state.sort].toLowerCase()}`;
   }
 
   function addFact(dl, term, value, extra) {
