@@ -39,3 +39,8 @@ S06,T2,2,1,9,0,6,Jawaban benar. Peserta menyebut sudah melihat halaman lebih lam
 S06,T3,3,1,11,0,7,Jawaban benar. Peserta terbantu filter pulau dan peringkat yang langsung terlihat.
 S06,T4,4,0.5,35,0,3,"Jawaban benar. Saat tugas dimulai halaman masih tergulir ke bawah, jadi peserta menggulir naik pakai trackpad dulu sebelum memakai keyboard; skor 0.5 karena trackpad dipakai. Peserta menyebut tidak terbiasa mencari pakai keyboard saja."
 S06,T5,5,1,10,0,7,Jawaban benar. Peserta langsung memakai filter dan membaca hasilnya.
+S10,T1,1,1,22,1,5,"Perlu menggulir jauh ke bawah untuk menemukan informasi."
+S10,T2,2,1,18,1,6,"Awalnya tidak tahu data bisa difilter."
+S10,T3,3,1,14,1,7,"Terbantu filter dan informasi yang sudah terlihat di ranking."
+S10,T4,4,1,35,0,3,"Kesulitan karena tidak menggunakan mouse."
+S10,T5,5,1,12,1,7,"Terbantu fitur pengurutan yang sudah tersedia."
