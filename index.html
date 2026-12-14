@@ -17,9 +17,11 @@
 <a class="skip" href="#ranking">Skip to the province ranking</a>
 <a class="skip" href="#table">Skip to the data table</a>
 
-<header>
-  <h1>Motor vehicles in Indonesia, 2025</h1>
-  <p>Registered vehicles in 38 provinces, by type. Source: BPS. The 2025 figures are provisional.</p>
+<header class="masthead">
+  <div class="masthead-copy">
+    <h1>Motor vehicles in Indonesia, 2025</h1>
+    <p>Registered vehicles by type across 38 provinces. <a href="https://www.bps.go.id/id/statistics-table/3/VjJ3NGRGa3dkRk5MTlU1bVNFOTVVbmQyVURSTVFUMDkjMw==/jumlah-kendaraan-bermotor-menurut-provinsi-dan-jenis-kendaraan--unit---2023.html?year=2025">BPS</a> · 2025 figures are provisional.</p>
+  </div>
 </header>
 
 <main>
@@ -35,7 +37,10 @@
         <label for="group">Island group to show</label>
         <select id="group"></select>
       </div>
-      <button type="button" id="reset">Reset sort, filter and selection</button>
+      <div class="control-actions">
+        <a class="ranking-jump" href="#ranking" hidden>Skip to the province ranking</a>
+        <button type="button" id="reset" aria-label="Reset sort, filter and selection">Reset</button>
+      </div>
     </div>
 
     <section class="panel panel-map" aria-labelledby="map-title">
@@ -43,35 +48,35 @@
       <div id="map"></div>
     </section>
 
-    <section class="panel panel-ranking" aria-labelledby="ranking-title">
-      <h3 id="ranking-title">Province ranking</h3>
-      <div id="ranking" tabindex="-1"><p>Not built yet (M5).</p></div>
-    </section>
-
     <section class="panel panel-detail" aria-labelledby="detail-title">
       <h3 id="detail-title">Selected province</h3>
-      <div id="detail"><p>Not built yet (M4).</p></div>
+      <div id="detail"></div>
+    </section>
+
+    <section class="panel panel-ranking" aria-labelledby="ranking-title">
+      <h3 id="ranking-title">Province ranking</h3>
+      <div id="ranking" tabindex="-1"></div>
     </section>
   </section>
 
   <section class="panel" aria-labelledby="islands-title">
     <h2 id="islands-title">Island groups</h2>
-    <div id="islands"><p>Not built yet (M3).</p></div>
+    <div id="islands"></div>
   </section>
 
   <section class="panel" aria-labelledby="trend-title">
-    <h2 id="trend-title">National trend, 2015 to 2025</h2>
+    <h2 id="trend-title">National fleet, 2015–2025</h2>
     <div id="trend"></div>
   </section>
 
   <section class="panel" aria-labelledby="table-title">
     <h2 id="table-title">Data table</h2>
-    <div id="table" tabindex="-1"><p>Not built yet (M4).</p></div>
+    <div id="table" tabindex="-1"></div>
   </section>
 </main>
 
 <footer>
-  <p>This display shows how many vehicles are registered and of which type. It does not show congestion, road capacity, the quality of bus services or where investment is needed.</p>
+  <p>Registration counts do not measure congestion, road capacity, bus service quality or investment needs.</p>
 </footer>
 
 <script src="data/data.js"></script>
