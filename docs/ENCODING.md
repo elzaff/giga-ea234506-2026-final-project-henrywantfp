@@ -12,13 +12,13 @@ Each row links a reader task to the view that answers it, the visual encoding, t
 |---|---|---|
 | 3 | Lightness, Brightness, Contrast, and Constancy | Map grey ramp, borders, contrast of faded marks |
 | 4 | Color | Map lightness ramp vs. vehicle-type hues |
-| 5 | Visual Attention and Information That Pops Out | Selected province, detail panel hierarchy |
+| 5 | Visual Salience and Finding Information | Selected province, detail panel hierarchy |
 | 6 | Static and Moving Patterns | Bars aligned on one baseline, direct labels, gaps between segments |
 | 7 | Space Perception | Why the dashboard stays in 2D |
 | 10 | Interacting with Visualizations | Sort, filter, linked selection, details on demand |
 | 11 | Visual Thinking Processes | Direct labels and reading values without a legend lookup |
 
-**Check against the book (required by #8):** the "Page" column below is still empty. Fill each page number from the printed or e-book 4th edition, not from the lecture slides. A chapter that cannot be found there must be changed before submission.
+**Check against the book (required by #8):** the chapter numbers and titles above match the 4th edition table of contents on the [publisher's page](https://shop.elsevier.com/books/information-visualization/ware/978-0-12-812875-6) (checked 14 Dec 2026). The "Page" column below is still empty: fill each page number from the printed or e-book 4th edition, not from the lecture slides. A claim that cannot be found in its chapter must be changed before submission.
 
 ## Encoding table
 
