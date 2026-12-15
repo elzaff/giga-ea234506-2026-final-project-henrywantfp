@@ -95,7 +95,7 @@ Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRI
 
 ## 5 · Encoding
 
-[`docs/ENCODING.md`](docs/ENCODING.md) explains each encoding using the assigned chapters of Ware's _Information Visualization: Perception for Design_ (4th ed.). It keeps the supporting references, colour measurements and study findings separate.
+[`docs/ENCODING.md`](docs/ENCODING.md) links each encoding to the relevant EA234506 lecture. It lists the colour measurements and study findings separately.
 
 | View | Encoding | Why |
 | --- | --- | --- |
@@ -148,6 +148,7 @@ css/              colour tokens and one file per view
 data/             BPS data, province boundaries, island groups
 docs/             encoding table, interaction map, colour check, before/after screenshots
 eval/             test plan, consent script, sessions.csv, trials.csv, findings
+submission/       design rationale, evaluation report and backup demo
 CONTRIBUTIONS.md  what each member did
 AI_USE.md         where we used AI
 STACK.md          what we build with, and why
@@ -155,7 +156,11 @@ STACK.md          what we build with, and why
 
 ## 8 · Release and submission
 
-The dashboard and both evaluation rounds are complete. [#14](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/14) tracks sign-off, the backup video, the release hash or tag, and the myITS submission. Our target is 20:00 WIB on 15 Dec, before the 23:59 WIB freeze.
+The dashboard and both evaluation rounds are complete. [#14](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/14) tracks sign-off and the myITS submission.
+
+- [Design rationale (PDF, 6 pages)](submission/G04_HenrywantFP_TrackD_Design_Rationale.pdf)
+- [Evaluation report (PDF, 4 pages plus appendix)](submission/G04_HenrywantFP_TrackD_Evaluation_Report.pdf)
+- [Backup demo (MP4, 3 minutes)](submission/G04_HenrywantFP_TrackD_Backup_Demo.mp4)
 
 ## 9 · What remains unverified
 
