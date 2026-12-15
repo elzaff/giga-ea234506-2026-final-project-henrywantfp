@@ -158,9 +158,9 @@ STACK.md          what we build with, and why
 
 The dashboard and both evaluation rounds are complete. [#14](https://github.com/elzaff/giga-ea234506-2026-final-project-henrywantfp/issues/14) tracks sign-off and the myITS submission.
 
-- [Design rationale (PDF, 6 pages)](submission/G04_HenrywantFP_TrackD_Design_Rationale.pdf)
-- [Evaluation report (PDF, 4 pages plus appendix)](submission/G04_HenrywantFP_TrackD_Evaluation_Report.pdf)
-- [Backup demo (MP4, 3 minutes)](submission/G04_HenrywantFP_TrackD_Backup_Demo.mp4)
+- [Design rationale (PDF, 6 pages)](submission/FP_HenrywantFP_TrackD_Design_Rationale.pdf)
+- [Evaluation report (PDF, 4 pages plus appendix)](submission/FP_HenrywantFP_TrackD_Evaluation_Report.pdf)
+- [Backup demo (MP4, 3 minutes)](submission/FP_HenrywantFP_TrackD_Backup_Demo.mp4)
 
 ## 9 · What remains unverified
 
