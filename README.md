@@ -186,4 +186,4 @@ See [AI_USE.md](AI_USE.md) for how we used Claude Code, ChatGPT and Codex, and w
 - [ ] Rafli Djanuar Anangsyah · I have read this plan and agree to it · ___
 - [ ] Mochammad Henry Alifian · I have read this plan and agree to it · ___
 - [x] Syahri Banun · I have read this plan and agree to it · 2026-12-15
-- [ ] Jeremy Mattathias Mboe · I have read this plan and agree to it · ___
+- [x] Jeremy Mattathias Mboe · I have read this plan and agree to it · 2026-12-15
