@@ -19,7 +19,7 @@ Both rounds of user testing are complete, with five participants each. Round 2 t
 | Syahri Banun | 5054241003 | ilena031 | Build Lead: detail panel, data table and text summary, deployment, run instructions, `STACK.md` |
 | Jeremy Mattathias Mboe | 5054241012 | proprophet2503 | Evaluation Lead: province ranking, test protocol, consent script, findings |
 
-Each member brought one participant to each round. Everyone prepares to explain the whole build at the defence.
+Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for each member's work and its record. Everyone prepares to explain the whole build at the defence.
 
 ## 0 · The project in one paragraph
 
