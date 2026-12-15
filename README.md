@@ -165,10 +165,7 @@ The dashboard and both evaluation rounds are complete. [#14](https://github.com/
 
 ## 10 · AI disclosure
 
-- **What we used an AI assistant for:** on 12 Dec 2026 we used Claude Code (Anthropic, claude-opus-5-5) to summarise the brief and course material, check the BPS totals, draft the issues, and draft this README.
-- **One thing we disagreed with it about, and what we did instead:** its first task split gave some members more work than others. We rejected it and asked for an equal split: one module and one document each, with testing shared by all five.
-
-Later use will be recorded in `AI_USE.md` with the tool, model, date and purpose.
+See [AI_USE.md](AI_USE.md) for how we used Claude Code, ChatGPT and Codex, and which decisions and checks we kept with the team.
 
 ## 11 · Asset provenance log
 
