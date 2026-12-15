@@ -42,9 +42,8 @@ Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRI
 | What the fixed dashboard cannot do | How the interactive dashboard addresses it |
 | --- | --- |
 | Show exact values on demand | Detail panel and data table |
-| Isolate one vehicle type | Sort by the share of one vehicle type |
 | Filter provinces | Island group filter |
-| Re-sort provinces by bus or truck share | Sort control for all 38 provinces |
+| Re-rank provinces by vehicle type | Sort all 38 provinces by each type's share, or by buses per 1,000 vehicles |
 | Highlight the same province on the map and in the bars | Shared selection across the map, ranking, detail and table |
 
 **The part we leave out:** filtering provinces by year. New provinces in Papua have their own figures only in 2025, so a year filter would compare areas with different borders. We show the national trend for 2015 to 2025 instead.
@@ -55,7 +54,7 @@ Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRI
 
 **Main dataset:** Badan Pusat Statistik (BPS), [_Jumlah Kendaraan Bermotor Menurut Provinsi dan Jenis Kendaraan (unit)_](https://www.bps.go.id/id/statistics-table/3/VjJ3NGRGa3dkRk5MTlU1bVNFOTVVbmQyVURSTVFUMDkjMw==/jumlah-kendaraan-bermotor-menurut-provinsi-dan-jenis-kendaraan--unit---2023.html?year=2025), accessed 15 Dec 2026. The series covers 2015 to 2025 and four types: passenger cars, buses, trucks and motorcycles. The 2025 table covers 38 provinces.
 
-**What we checked:** in every year from 2015 to 2025, the four types add up to each province's total, and the provinces add up to the national row.
+**What the repository checks:** for 2025, the province counts add up to the national counts for each vehicle type. The 2025 total also matches the final year in the national series. Earlier years ship as national totals by type, without province rows.
 
 | National figure | Value |
 | --- | --- |
@@ -81,7 +80,7 @@ Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRI
 | T2 | Which province has the highest share of trucks? | Ranking |
 | T3 | Which has the larger share of cars, Jawa Barat or Jawa Timur? | Map or ranking with the detail panel |
 | T4 | In Sumatera, which province has the most buses per 1,000 vehicles? | Island group filter and ranking |
-| T5 | Which province depends most on motorcycles? | Ranking |
+| T5 | Which province has the highest motorcycle share? | Ranking |
 
 ## 4 · Interaction
 
@@ -96,7 +95,7 @@ Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRI
 
 ## 5 · Encoding
 
-[`docs/ENCODING.md`](docs/ENCODING.md) links each choice to a perceptual reason and separates references from dashboard measurements and study findings. It cites Ware's _Information Visualization: Perception for Design_ (2nd ed.) and _Visual Thinking for Design_.
+[`docs/ENCODING.md`](docs/ENCODING.md) explains each encoding using the assigned chapters of Ware's _Information Visualization: Perception for Design_ (4th ed.). It keeps the supporting references, colour measurements and study findings separate.
 
 | View | Encoding | Why |
 | --- | --- | --- |
@@ -122,7 +121,7 @@ Round 1 readers stopped at the bus ratio before they found the count in T1. We m
 
 ## 7 · How to run
 
-> Nothing to install. Candidate `0e817a1` ran from a fresh clone in Chromium with HTTP(S) blocked. See the [check results](STACK.md#checked).
+> Nothing to install. We opened `000c4e7` from a fresh clone in Chromium with HTTP(S) blocked. See the [check results](STACK.md#checked) for the offline, keyboard and phone checks.
 
 1. Clone or download this repository (**Code → Download ZIP** works too, then unzip it).
 

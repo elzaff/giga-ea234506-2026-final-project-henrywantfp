@@ -1,6 +1,6 @@
 # Interaction map
 
-This document describes five interactions available in the dashboard build: details on demand, map selection, selection toggle, island group filtering, and ranking sort. Tasks T1–T5 are defined in [`eval/PLAN.md`](../eval/PLAN.md). Keyboard instructions apply to the current browser build.
+The dashboard uses four techniques: linked province selection, details on demand, island group filtering and ranking sort. Selecting the same province again clears the selection. See [`eval/PLAN.md`](../eval/PLAN.md) for tasks T1 to T5.
 
 Week 05 introduces the data selection and manipulation loop from Ware's _Information Visualization: Perception for Design_ (4th ed., ch. 10, as discussed in the lecture) and Shneiderman's “overview first, zoom and filter, then details on demand.” The last column shows how this dashboard applies those ideas.
 
@@ -18,9 +18,9 @@ The map and trend are distinct views. Selecting or filtering provinces changes t
 
 Checked with the keyboard only, from a reload:
 
-1. Tab to **Island group to show**, choose Sumatera with the arrow keys, and press Enter.
-2. Tab to **Sort ranking by**, choose Buses per 1,000 vehicles with the arrow keys, and press Enter.
-3. Use **Skip to the province ranking** at the top of the page. The same link also appears beside the controls if the ranking starts well below the first screen. Enter moves focus to the ranking and leaves the filter unchanged.
+1. Tab to **Sort ranking by**, choose Buses per 1,000 vehicles with the arrow keys, and press Enter.
+2. Tab to **Island group to show**, choose Sumatera with the arrow keys, and press Enter.
+3. Press Shift+Tab until **Skip to the province ranking** has focus, then press Enter. The shortcut moves focus to the ranking and leaves Sumatera selected. On narrow screens, the same link may appear beside the controls.
 4. Tab into the ranking: the first row is Jambi, 11.25 buses per 1,000 vehicles.
 5. Tab past the last ranking row to leave the ranking. The ranking still shows the Sumatera filter and Jambi's value.
 
