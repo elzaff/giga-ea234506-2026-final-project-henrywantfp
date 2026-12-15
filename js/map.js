@@ -4,6 +4,8 @@
   const root = document.getElementById("map");
   const NS = "http://www.w3.org/2000/svg";
   const byName = new Map(FP.provinces.map(p => [p.provinsi, p]));
+  const [first, second, third] = FP.view();
+  const overview = `${first.provinsi}, ${second.provinsi} and ${third.provinsi} have the highest totals nationwide.`;
   const features = PROVINCE_GEO.map(feature => {
     const province = byName.get(feature.name);
     if (!province) throw new Error(`No vehicle data for map feature: ${feature.name}`);
@@ -103,11 +105,12 @@
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", `${minX - pad} ${minY - pad} ${maxX - minX + pad * 2} ${maxY - minY + pad * 2}`);
     svg.setAttribute("role", "group");
-    svg.setAttribute("aria-labelledby", "map-svg-title map-svg-desc");
+    svg.setAttribute("aria-labelledby", "map-svg-title");
+    svg.setAttribute("aria-describedby", "map-caption map-svg-desc");
     svg.classList.add("province-map");
     const title = svgElement("title", { id: "map-svg-title" }, "Total registered vehicles by province, 2025");
     const filtered = state.group === "all" ? "" : " Tab skips provinces outside the selected island group.";
-    const desc = svgElement("desc", { id: "map-svg-desc" }, `Darker shades indicate higher totals. Select a province for details; select it again to clear it.${filtered}`);
+    const desc = svgElement("desc", { id: "map-svg-desc" }, `Select a province for details; select it again to clear it.${filtered}`);
     svg.append(title, desc);
 
     const selectedFeature = state.selected
@@ -186,13 +189,14 @@
       legend.append(item);
     }
     const caption = document.createElement("p");
+    caption.id = "map-caption";
     caption.className = "map-caption";
     const context = state.selected
       ? "Other provinces are shown in grey."
       : state.group === "all"
         ? "Sorting the ranking does not change the map."
         : `Provinces outside ${state.group} are faded.`;
-    caption.textContent = `Darker shades mean more vehicles. ${context}`;
+    caption.textContent = `Darker shades mean more vehicles. ${overview} ${context}`;
     root.replaceChildren(caption, svg, readout, statusNote, legend);
     // Give the keyboard user the same province back, unless the filter moved it out of the Tab order.
     const next = focused ? root.querySelector(`[data-province="${CSS.escape(focused)}"]`) : null;

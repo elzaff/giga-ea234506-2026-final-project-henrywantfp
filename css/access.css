@@ -8,6 +8,7 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+#detail { container-type: inline-size; }
 #detail:focus { outline: none; }
 #detail:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
@@ -50,6 +51,15 @@
 .detail-types td { text-align: right; }
 .detail-types tr.is-sorted { font-weight: 700; }
 
+/* The detail pane can also be narrow next to the map on a wide screen. */
+@container (max-width: 22rem) {
+  .detail-types th, .detail-types td { padding-inline: 3px; }
+}
+@container (max-width: 17rem) {
+  .detail-types { font-size: .8125rem; }
+  .detail-types th, .detail-types td { padding-inline: 2px; }
+}
+
 /* the colour key for each type, always next to its name, so it never carries meaning alone */
 .swatch { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 2px; }
 
@@ -64,6 +74,11 @@
 .data-table .num { text-align: right; }
 .data-table [aria-sort], .data-table .is-sorted { font-weight: 700; color: var(--text); }
 .data-table tbody th { font-weight: 400; text-align: left; }
+.data-table :is(thead th:nth-child(2), tbody th) {
+  position: sticky;
+  inset-inline-start: 0;
+  background: var(--surface);
+}
 
 /* the province name is a button that looks like a link-sized row label */
 .data-table tbody th button {
@@ -82,9 +97,14 @@
   cursor: pointer;
 }
 .data-table tbody th button:hover { text-decoration-color: var(--text); }
+.data-table tbody th button:focus-visible { outline-offset: -1px; }
+
+@media (pointer: coarse) {
+  .data-table tbody th button { min-height: 44px; }
+}
 
 /* Match the ranking's side rule and keep the selected name easy to scan. */
-.data-table tr.is-selected { box-shadow: inset 3px 0 0 var(--text); }
+.data-table tr.is-selected th { box-shadow: inset 3px 0 0 var(--text); }
 .data-table tr.is-selected th button { font-weight: 700; text-decoration-color: currentColor; }
 
 /* ── S2 (#9): jump to the details when they are off screen ── */

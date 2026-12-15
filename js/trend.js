@@ -43,7 +43,8 @@
     const svg = el("svg", {
       viewBox: `0 0 ${width} ${height}`,
       role: "group",
-      "aria-labelledby": "trend-svg-title trend-svg-desc"
+      "aria-labelledby": "trend-svg-title",
+      "aria-describedby": "trend-svg-desc"
     });
     svg.append(
       el("title", { id: "trend-svg-title" }, "National vehicle registrations by year, 2015 to 2025"),
@@ -86,7 +87,7 @@
         accumulated += value;
       }
       totals.push(`${x},${yOf(row[5])}`);
-      svg.append(el("text", { x, y: bottom + 20, class: "trend-year", "text-anchor": "middle" }, String(year)));
+      svg.append(el("text", { x, y: bottom + 20, class: "trend-year", "text-anchor": "middle", "aria-hidden": "true" }, String(year)));
 
       bar.append(el("rect", {
         x: x - barWidth * 0.75,
@@ -121,7 +122,7 @@
     for (let i = 0; i < types.length; i++) {
       if (types[i].key === "buses") continue;
       const y = (yOf(bounds[i]) + yOf(bounds[i + 1])) / 2;
-      svg.append(el("text", { x: 765, y, class: "trend-type-label" }, types[i].name));
+      svg.append(el("text", { x: 765, y, class: "trend-type-label", "aria-hidden": "true" }, types[i].name));
     }
     const endY = yOf(end);
     svg.append(

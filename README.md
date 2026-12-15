@@ -87,12 +87,12 @@ Each member brought one participant to each round. See [CONTRIBUTIONS.md](CONTRI
 
 | Technique | What the reader does | What changes | Tasks |
 | --- | --- | --- | --- |
-| Linked selection | Selects a province on the map, ranking or data table | The same province is highlighted across the map, ranking, detail panel and table | T3 |
+| Linked selection | Chooses a province by name or selects it on the map, in the ranking or in the data table | The same province is highlighted across the map, ranking, detail panel and table | T3 |
 | Details on demand | Reads the panel after selecting | Exact values, shares, buses per 1,000 and rank | T1, T3 |
 | Sort | Chooses total, buses per 1,000, or the share of one type | The ranking and table reorder the current group; the map keeps its total-vehicle scale | T2, T4, T5 |
 | Filter | Chooses an island group | The map fades provinces outside the group; ranking and table show only that group | T4 |
 
-**Keyboard and screen reader path:** skip to the ranking or the data table. The table follows the sort and filter, and a text summary announces the current view. When a group is selected, Tab skips provinces outside it. See the [interaction map](docs/INTERACTION_MAP.md) for the T4 keyboard sequence.
+**Keyboard and screen reader path:** choose a province by name without navigating the map, or skip to the ranking or data table. The table follows the sort and filter, and a text summary announces the selection and bus count. When a group is selected, Tab skips provinces outside it. See the [interaction map](docs/INTERACTION_MAP.md) for the T4 keyboard sequence.
 
 ## 5 · Encoding
 

@@ -36,7 +36,7 @@ a { color: inherit; text-underline-offset: .2em; }
   position: absolute;
   inset-block: 0;
   inset-inline-end: 0;
-  inline-size: min(48%, 35rem);
+  inline-size: min(42%, 35rem);
   background: url("jakarta-traffic.webp") center 60% / cover no-repeat;
   background-image: image-set(
     url("jakarta-traffic.webp") 1x,
@@ -46,6 +46,10 @@ a { color: inherit; text-underline-offset: .2em; }
   opacity: .78;
   mask-image: linear-gradient(to right, transparent 10%, rgb(0 0 0 / .35) 46%, #000 86%);
   pointer-events: none;
+}
+/* Keep copy off the high-opacity part of the photo at desktop widths. */
+@media (width > 1000px) {
+  .masthead-copy { max-inline-size: 58%; }
 }
 @media (max-width: 1000px) {
   .masthead::before { opacity: .14; }

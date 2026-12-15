@@ -35,6 +35,7 @@
   const summary = document.createElement("p");
   summary.className = "visually-hidden";
   summary.setAttribute("aria-live", "polite");
+  summary.setAttribute("aria-atomic", "true");
   const body = document.createElement("div");
   root.replaceChildren(summary, body);
   root.tabIndex = -1; // lets focus land here after "Clear selection" removes its own button
@@ -104,13 +105,13 @@
   function describe(p, state) {
     const byTotal = `${FP.count(p.total)} vehicles, rank ${rank(p, "total")} of 38`;
     const bySort = state.sort === "total" ? "" : `; ${FP.SORTS[state.sort].toLowerCase()} ${FP.format(p, state.sort)}, rank ${rank(p, state.sort)} of 38`;
-    return `Selected ${p.provinsi}, ${p.group}. ${byTotal}${bySort}.`;
+    return `Selected ${p.provinsi}, ${p.group}. ${FP.count(p.bus)} buses. ${byTotal}${bySort}.`;
   }
 
   function empty() {
     const wrap = document.createElement("div");
     wrap.className = "detail-empty";
-    wrap.textContent = "Choose a province on the map or in the ranking to see its vehicle counts and shares.";
+    wrap.textContent = "Select a province to see its vehicle counts and shares.";
     return wrap;
   }
 
@@ -135,7 +136,7 @@
     const types = document.createElement("table");
     types.className = "detail-types";
     types.innerHTML = `<caption class="visually-hidden">Vehicles in ${escapeHtml(p.provinsi)} by type, 2025</caption>
-      <thead><tr><th scope="col">Type</th><th scope="col">Count</th><th scope="col">Share</th><th scope="col">Share rank</th></tr></thead>
+      <thead><tr><th scope="col">Type</th><th scope="col">Count</th><th scope="col">Share</th><th scope="col">Share rank (of 38)</th></tr></thead>
       <tbody></tbody>`;
     const tbody = types.querySelector("tbody");
     for (const t of TYPES) {
@@ -147,7 +148,7 @@
       const cells = tr.querySelectorAll("td");
       cells[0].textContent = FP.count(p[t.key]);
       cells[1].textContent = FP.format(p, t.key);
-      cells[2].textContent = `${rank(p, t.key)} of 38`;
+      cells[2].textContent = rank(p, t.key);
       tbody.append(tr);
     }
 

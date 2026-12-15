@@ -42,6 +42,10 @@ button.ranking-row:hover { background: var(--canvas); }
 button.ranking-row.is-selected { box-shadow: inset 3px 0 0 var(--text); }
 .ranking-row.is-selected :is(.ranking-name, .ranking-value) { font-weight: 700; }
 
+@media (pointer: coarse) {
+  .ranking-row { min-height: 44px; }
+}
+
 /* narrow screens: the bar gets its own line, so its length stays readable */
 @media (max-width: 600px) {
   .ranking-row { grid-template: "name value" "bar bar" / 1fr auto; gap: 2px 8px; padding-block: 6px; }

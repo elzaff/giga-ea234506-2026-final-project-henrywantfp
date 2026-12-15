@@ -1,6 +1,6 @@
 /* owner: henray404 · issue M3 */
 .islands-grid { display: grid; gap: 32px 48px; }
-.islands-grid > div { min-width: 0; }
+.islands-grid > div { min-width: 0; container-type: inline-size; }
 @media (min-width: 900px) { .islands-grid { grid-template-columns: 3fr 2fr; } }
 
 .islands-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
@@ -39,4 +39,9 @@
   .islands-table th:first-child, .islands-table [colspan] { padding-left: 10px; }
   .islands-table .swatch { width: 8px; height: 8px; margin-right: 3px; }
   .bus-table .bus-cell { width: 50%; }
+}
+
+@container (max-width: 19.5rem) {
+  .islands-table th { overflow-wrap: anywhere; }
+  .islands-table .swatch { display: block; margin-inline: auto 0; }
 }
